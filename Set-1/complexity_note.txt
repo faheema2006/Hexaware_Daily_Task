@@ -1,0 +1,27 @@
+RETAIL ORDER DESK – COMPLEXITY AND DATA-STRUCTURE NOTE
+
+1. Searching
+Linear search checks records one by one: O(n) time and O(1) extra space. It works on unsorted data.
+Binary search repeatedly halves a sorted list: O(log n) search time and O(1) extra space in the iterative version. Sorting the records first costs O(n log n). It is faster for repeated lookups when the sorted index is maintained.
+
+2. Sorting
+Bubble sort: O(n^2) average/worst-case time and O(n) space here because a copy is made (O(1) auxiliary space in an in-place implementation). It is simple but slow for large datasets.
+Merge sort: O(n log n) time and O(n) extra space. It scales much better.
+Python's built-in sorted() uses Timsort, with O(n log n) worst-case time and O(n) extra space; it is highly optimized and often fastest in practice.
+
+3. Duplicate detection
+A hash dictionary uses (customerId, amount, createdAt minute) as its key. Expected O(n) total time and O(n) space. The timestamp is truncated to its year-month-day-hour-minute portion, assuming the CSV uses a consistent timestamp format.
+
+4. Stack and queue
+A stack is LIFO and supports undo using push/pop. A Python list append/pop at the end is amortized O(1).
+A queue is FIFO and supports dispatch order. The custom list queue uses O(n) dequeue because items are shifted. collections.deque provides approximately O(1) append and popleft.
+
+5. Refund
+Greedy repeatedly chooses the largest denomination not exceeding the remaining amount. Its time is O(k + number of coins), where k is the number of denominations; it is not optimal for every denomination system.
+Dynamic programming for amount A and k denominations takes O(Ak) time and O(A) space. For denominations [1, 3, 4] and amount 6, greedy uses 4+1+1 (3 coins), while DP finds 3+3 (2 coins).
+
+DATA-STRUCTURE RATIONALE
+Use a sorted order-ID index for fast repeated order lookup; a hash table for duplicate detection; a stack for reversing the latest edit; and a FIFO queue for fair dispatch order. Use merge sort or Python's built-in sort for large order rankings rather than quadratic bubble sort.
+
+NOTE
+Run main.py in the same folder as orders.csv. If orders.csv is absent, the program creates 50,000 sample orders. Benchmark timings depend on the computer and should be reported from your own run.

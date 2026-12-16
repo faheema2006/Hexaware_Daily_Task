@@ -1,0 +1,74 @@
+
+HOSPITAL APPOINTMENT DESK - COMPLEXITY NOTES
+
+TASK 1: SEARCHING
+
+Linear Search:
+- Best case: O(1)
+- Average case: O(n)
+- Worst case: O(n)
+- Space complexity: O(1)
+
+Binary Search:
+- Best case: O(1)
+- Average case: O(log n)
+- Worst case: O(log n)
+- Space complexity: O(1)
+
+Binary search was faster because it repeatedly divides the search range into half. Linear search checks records one by one.
+
+TASK 2: SORTING
+
+Selection Sort:
+- Best, average and worst case: O(n²)
+- Space complexity: O(n) in our implementation because a copy of the list is created.
+
+Quick Sort:
+- Best and average case: O(n log n)
+- Worst case: O(n²)
+- Average recursion space: O(log n)
+- Worst recursion space: O(n)
+
+Quick sort was faster in our test because it divides the data into smaller partitions.
+
+TASK 3: DOUBLE BOOKING DETECTION
+
+Data structure: Set
+
+- Average insertion: O(1)
+- Average lookup: O(1)
+- Worst-case lookup: O(n)
+- Overall expected time: O(n)
+- Space complexity: O(n)
+
+A set provides fast lookup and prevents duplicate patient-slot combinations. A list scan would take O(n) time for each lookup.
+
+TASK 4: STACK AND QUEUE
+
+Stack:
+- Push: O(1)
+- Pop: O(1)
+- Space complexity: O(n)
+
+Queue:
+- Enqueue: O(1)
+- Dequeue: O(n) because list.pop(0) shifts the remaining elements.
+- Space complexity: O(n)
+
+Stack follows LIFO, while Queue follows FIFO.
+
+TASK 5: DYNAMIC PROGRAMMING AND GREEDY
+
+Dynamic Programming:
+- Time complexity: O(n²)
+- Space complexity: O(n)
+
+Greedy:
+- Time complexity: O(n log n), including sorting.
+- Space complexity: O(1) additional space for the scan, excluding sorting storage.
+
+Both algorithms found the maximum of 4 non-overlapping appointments in our test.
+
+CONCLUSION
+
+Different data structures and algorithms are useful for different operations. Binary search improves searching, quick sort improves sorting performance, sets help detect duplicate bookings, and stacks and queues manage patient flow. Dynamic programming and greedy scheduling produced the same maximum appointment count in our test.

@@ -1,0 +1,31 @@
+
+HOSPITAL APPOINTMENT DESK - SELECTION SORT TRACE
+
+Sorting order: Urgency first, then arrival time.
+Lower urgency number means higher priority.
+
+Initial appointments:
+P1(3,30), P2(1,50), P3(2,20), P4(1,10), P5(3,15)
+
+Pass 1:
+Select P4(1,10).
+Swap P1 and P4.
+P4, P2, P3, P1, P5
+
+Pass 2:
+Select P2(1,50).
+No swap.
+P4, P2, P3, P1, P5
+
+Pass 3:
+Select P3(2,20).
+No swap.
+P4, P2, P3, P1, P5
+
+Pass 4:
+Select P5(3,15).
+Swap P1 and P5.
+P4, P2, P3, P5, P1
+
+Final sorted order:
+P4(1,10), P2(1,50), P3(2,20), P5(3,15), P1(3,30)

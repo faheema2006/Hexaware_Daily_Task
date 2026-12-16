@@ -1,0 +1,85 @@
+RETAIL BANKING TRANSACTION REVIEW
+
+TASK 1: SEARCHING
+
+Binary Search:
+Best: O(1)
+Average: O(log n)
+Worst: O(log n)
+Space: O(1)
+
+Linear Search:
+Best: O(1)
+Average: O(n)
+Worst: O(n)
+Space: O(1)
+
+Binary search is preferred because transaction IDs are sorted.
+
+TASK 2: SORTING
+
+Insertion Sort:
+Best: O(n)
+Average: O(n^2)
+Worst: O(n^2)
+Space: O(n) including the copied list.
+
+Merge Sort:
+Best: O(n log n)
+Average: O(n log n)
+Worst: O(n log n)
+Space: O(n)
+
+Both algorithms are stable. Stability preserves the original order of transactions with equal timestamps.
+
+
+TASK 3: DUPLICATE DETECTION
+
+Data structure: Hash dictionary.
+
+Grouping time: O(n) expected.
+Sorting time: O(n log n) overall.
+Duplicate checking: O(n + d), where d is the number of duplicate pairs.
+Total time: O(n log n + d).
+Space: O(n).
+
+Transactions are grouped using account, amount and merchant.
+Each group is sorted by posting date.
+A sliding window checks whether transactions occurred within 60 seconds.
+
+
+TASK 4: STACK AND QUEUE
+
+Stack:
+Follows LIFO (Last In First Out).
+Push: O(1)
+Pop: O(1)
+Space: O(n).
+
+Queue:
+Follows FIFO (First In First Out).
+Enqueue: O(1)
+Dequeue: O(n) using a list.
+
+Stack is used to reverse the latest adjustment.
+Queue is used to process manual reviews in arrival order.
+
+TASK 5: DIVIDE AND CONQUER
+
+Divide and Conquer:
+Time: O(n)
+Space: O(log n) recursion stack.
+
+Brute Force:
+Time: O(n)
+Space: O(1) auxiliary space.
+
+Divide and conquer divides the transaction amounts into smaller groups, finds their minimum and maximum, and combines the results.
+
+CONCLUSION
+
+Binary search provides faster transaction lookup.
+Merge sort efficiently sorts statements.
+Hashing helps identify duplicate postings.
+Stack and queue support adjustment reversal and manual review.
+Divide and conquer finds minimum and maximum transaction amounts.
