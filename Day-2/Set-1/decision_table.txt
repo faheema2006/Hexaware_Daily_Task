@@ -1,0 +1,31 @@
+DECISION TABLE
+
+1. Product Category Browsing
+Problem: Insert, search and display product categories.
+Data Structure: Binary Search Tree (BST).
+Reason: Supports efficient searching and maintains categories in sorted order through inorder traversal.
+
+2. SKU Look-up
+Problem: Find products using SKU identifiers and handle collisions.
+Data Structure: Hash Table with Chaining and Built-in Dictionary.
+Reason: Hashing provides fast average lookup. Chaining stores multiple entries in the same bucket when collisions occur. Python dictionaries provide optimized hash-based lookup.
+
+3. Microservice Deployment
+Problem: Identify a valid deployment order and detect circular dependencies.
+Data Structure: Graph.
+Patterns: BFS topological sorting and DFS topological sorting.
+Reason: Graphs represent service dependencies. Topological sorting ensures dependencies are deployed before dependent services. A cycle indicates an invalid dependency sequence.
+
+4. Peak Traffic Analysis
+Problem: Find the busiest continuous three-hour period.
+Pattern: Sliding Window.
+Reason: Reuses the previous window sum instead of calculating every three-hour total from scratch.
+
+5. Gift-card Pair Matching
+Problem: Find pairs of order values that equal the gift-card value.
+Pattern: Two Pointers.
+Reason: A sorted list allows both pointers to move toward the target efficiently without checking every possible pair.
+
+CONCLUSION
+
+The selected data structures and algorithm patterns improve catalogue searching, SKU retrieval, deployment planning, traffic analysis and gift-card matching.
