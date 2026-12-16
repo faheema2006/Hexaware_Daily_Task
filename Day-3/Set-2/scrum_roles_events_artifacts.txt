@@ -1,0 +1,55 @@
+SCRUM ROLES, EVENTS AND ARTIFACTS
+
+1. SCRUM ROLES
+
+Product Owner:
+The Product Owner defines the product vision, manages the Product Backlog and prioritises requirements according to business value.
+
+Scrum Master:
+The Scrum Master ensures that Scrum practices are followed, facilitates Scrum events and helps remove obstacles faced by the team.
+
+Developers:
+Developers design, build, test and deliver a usable product increment during each sprint.
+
+2. SCRUM EVENTS
+
+Sprint:
+A fixed period during which the team works to complete selected backlog items.
+
+Sprint Planning:
+The team decides what work will be completed during the sprint and how it will be achieved.
+
+Daily Scrum:
+A short daily meeting where developers inspect progress towards the Sprint Goal and plan their next work.
+
+Sprint Review:
+The team demonstrates the completed work to stakeholders and collects feedback.
+
+Sprint Retrospective:
+The team discusses what went well, what needs improvement and how to improve the next sprint.
+
+3. SCRUM ARTIFACTS
+
+Product Backlog:
+A prioritised list of all features, requirements and improvements needed for the product.
+
+Sprint Backlog:
+The selected Product Backlog items and the plan for delivering them during the sprint.
+
+Increment:
+The usable and completed product functionality delivered during a sprint.
+
+4. SCRUM COMMITMENTS
+
+Product Goal:
+The long-term objective for the product.
+
+Sprint Goal:
+The single objective of the current sprint.
+
+Definition of Done:
+The shared quality standard that must be met for work to be considered complete.
+
+CONCLUSION
+
+Scrum helps the Insurance Claims Portal team work collaboratively, deliver features incrementally, receive regular feedback and continuously improve product quality.

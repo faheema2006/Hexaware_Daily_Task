@@ -1,0 +1,16 @@
+DEFINITION OF DONE (DoD)
+
+A user story is considered complete when all the following conditions are satisfied:
+
+1. All agreed development tasks are completed.
+2. Code review is completed.
+3. Unit testing is successful.
+4. Integration testing is completed where applicable.
+5. Acceptance criteria are satisfied.
+6. No critical or high-priority defects remain.
+7. Security and data validation checks are completed.
+8. Product Owner accepts the completed functionality.
+9. Required documentation is updated.
+10. The completed work is integrated into the project.
+
+The Definition of Done ensures that every completed story meets the team's quality standards.

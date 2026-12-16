@@ -1,0 +1,159 @@
+Insurance Claims Portal
+
+Task 1: Product Vision Statement
+
+To develop a secure, reliable and user-friendly insurance claims portal that allows customers to register claims, upload supporting documents, track claim progress and receive settlement notifications easily. The portal aims to improve customer satisfaction, reduce manual processing and make claim management faster and more transparent.
+
+Waterfall vs Agile
+
+| Waterfall | Agile |
+|---|---|
+| Follows a sequential development approach. | Follows an iterative development approach. |
+| Requirements are defined at the beginning. | Requirements can change during development. |
+| Testing usually happens after development. | Testing happens continuously. |
+| Customer feedback is received mainly at milestones. | Customer feedback is received regularly. |
+| Changes are difficult and costly. | Changes can be accommodated more easily. |
+
+Why Agile Suits This Programme
+
+Agile is suitable for the Insurance Claims Portal because customer needs and insurance regulations may change during development. The team can deliver features in small increments, collect customer feedback and improve the portal continuously. Features such as claim registration, document upload, tracking and notifications can be developed and tested separately. Agile also helps identify defects early, reduces project risks and improves collaboration between the development team and stakeholders.
+
+Task 2: Epics and User Stories
+
+An epic is a large feature that can be divided into smaller user stories.
+
+Epic 1: Claim Registration
+
+US01: As a customer, I want to register a new insurance claim so that I can report an incident to the insurer.
+
+US02: As a customer, I want to enter incident details so that the insurer can understand what happened.
+
+US03: As a customer, I want to provide my policy number so that my claim can be linked to my insurance policy.
+
+US04: As a customer, I want to receive a claim reference number so that I can identify and follow up on my claim.
+
+Epic 2: Document Upload
+
+US05: As a customer, I want to upload supporting documents so that I can provide evidence for my claim.
+
+US06: As a customer, I want to view my uploaded documents so that I can verify the files submitted.
+
+US07: As a customer, I want to replace an incorrect document so that I can provide the correct information.
+
+Epic 3: Claim Tracking
+
+US08: As a customer, I want to view my claim status so that I can know the current progress of my claim.
+
+US09: As a customer, I want to view claim processing updates so that I understand the actions taken by the insurer.
+
+US10: As a customer, I want to view the reason for a rejected claim so that I can understand the decision.
+
+Epic 4: Settlement Notifications
+
+US11: As a customer, I want to receive a notification when my claim is approved so that I know the decision.
+
+US12: As a customer, I want to receive a settlement notification so that I know the approved settlement amount.
+
+US13: As a customer, I want to receive a notification when my claim is rejected so that I can take the necessary next steps.
+
+Task 3: INVEST Review
+
+INVEST stands for:
+
+- I – Independent: The story can be developed independently.
+- N – Negotiable: Details can be discussed.
+- V – Valuable: It provides customer value.
+- E – Estimable: The effort can be estimated.
+- S – Small: It is small enough to complete within a sprint.
+- T – Testable: It has clear conditions for testing.
+
+INVEST Evaluation
+
+| Story | I | N | V | E | S | T | Result |
+|---|---|---|---|---|---|---|---|
+| US01 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US02 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US03 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US04 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US05 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US06 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US07 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US08 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US09 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US10 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US11 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US12 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+| US13 | Yes | Yes | Yes | Yes | Yes | Yes | Pass |
+
+Identifying and Splitting Large Stories
+
+A large story should be split vertically into smaller stories that each provide usable customer value. It should not be split only into technical layers such as frontend, backend and database.
+
+Original large story:
+
+As a customer, I want to submit an insurance claim, upload documents, track progress and receive settlement notifications so that I can manage the entire claim process online.
+
+Problems:
+- Contains multiple features.
+- Difficult to estimate as one story.
+- Too large to complete and test as one unit.
+
+Vertical Story Splitting
+
+The original story is divided into these customer-focused stories:
+
+1. US01 – Register a new insurance claim.
+2. US05 – Upload supporting documents.
+3. US08 – View claim status.
+4. US12 – Receive settlement notification.
+
+Each smaller story delivers an independent part of the customer journey and can be developed, demonstrated and tested separately.
+
+Task 5: Planning Poker and Story Point Estimation
+
+Planning Poker is a collaborative technique used by Scrum teams to estimate the complexity and effort of user stories.
+
+Fibonacci Values
+
+The team uses these values:
+
+1, 2, 3, 5, 8, 13
+
+Estimated Product Backlog
+
+| Story ID | User Story | Story Points |
+|---|---|---:|
+| US01 | Register a new claim | 3 |
+| US02 | Enter incident details | 5 |
+| US03 | Provide policy number | 3 |
+| US04 | Receive claim reference number | 2 |
+| US05 | Upload supporting documents | 5 |
+| US06 | View uploaded documents | 3 |
+| US07 | Replace an incorrect document | 3 |
+| US08 | View claim status | 3 |
+| US09 | View processing updates | 5 |
+| US10 | View rejection reason | 2 |
+| US11 | Receive claim approval notification | 2 |
+| US12 | Receive settlement notification | 3 |
+| US13 | Receive claim rejection notification | 5 |
+
+Planning Poker Discussion – Outlier
+
+Story: US05 – Upload Supporting Documents.
+
+Three team members provided different estimates:
+
+- Developer 1: 3 points
+- Developer 2: 8 points
+- Developer 3: 5 points
+
+The estimates differed because team members had different views about file validation, upload handling and error handling.
+
+After discussion, the team agreed on 5 story points because the story covers a defined document-upload feature with manageable complexity.
+
+Total Backlog Size
+
+3 + 5 + 3 + 2 + 5 + 3 + 3 + 3 + 5 + 2 + 2 + 3 + 5 = 44
+
+   Total estimated backlog size = 44 Story Points.
+

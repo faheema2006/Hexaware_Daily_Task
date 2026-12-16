@@ -1,0 +1,33 @@
+ACCEPTANCE CRITERIA – CLAIM REGISTRATION
+
+Acceptance criteria define the conditions that must be satisfied for a user story to be accepted.
+
+1. US01 – Register a New Insurance Claim
+
+Given: The customer is logged into the insurance portal.
+When: The customer selects the Register Claim option and submits the claim form with valid information.
+Then: The system should register the claim successfully and display a confirmation message.
+
+2. US02 – Enter Incident Details
+
+Given: The customer is filling in the claim registration form.
+When: The customer enters the incident date, location and description.
+Then: The system should save the incident details with the claim.
+
+3. US03 – Provide Policy Number
+
+Given: The customer is registering an insurance claim.
+When: The customer enters a valid policy number.
+Then: The system should verify the policy and link it to the claim.
+
+4. US04 – Receive Claim Reference Number
+
+Given: The customer has submitted a valid claim.
+When: The system successfully registers the claim.
+Then: The system should generate and display a unique claim reference number.
+
+5. Negative Scenario – Invalid Policy Number
+
+Given: The customer is filling in the claim registration form.
+When: The customer enters an invalid or non-existing policy number and submits the form.
+Then: The system should reject the submission and display a clear policy validation error message.
