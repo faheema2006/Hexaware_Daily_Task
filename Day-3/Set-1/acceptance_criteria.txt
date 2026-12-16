@@ -1,0 +1,33 @@
+ACCEPTANCE CRITERIA
+
+Acceptance criteria define the conditions that must be satisfied for a user story to be accepted.
+
+1. US01 – View Grocery Categories
+
+Given: The customer opens the grocery application.
+When: The customer selects the Browse Categories option.
+Then: The application should display available grocery categories.
+
+2. US02 – Search Products
+
+Given: The customer is on the search page.
+When: The customer enters a valid product name.
+Then: The application should display matching products.
+
+3. US05 – Add Products to Cart
+
+Given: The customer views an available grocery product.
+When: The customer clicks Add to Cart.
+Then: The product should be added to the shopping cart with the correct quantity.
+
+4. US07 – Online Payment
+
+Given: The customer has products in the cart and proceeds to checkout.
+When: The customer completes payment successfully.
+Then: The application should confirm the payment and create the order.
+
+5. US10 – Select Delivery Slot (Negative Scenario)
+
+Given: The customer is selecting a delivery slot.
+When: The customer selects a fully booked delivery slot.
+Then: The application should reject the selection and display a message asking the customer to choose another available slot.
