@@ -1,0 +1,30 @@
+DEFINITION OF READY (DoR)
+
+A user story is considered ready for development when:
+
+1. The user story is clearly written in As a / I want / So that format.
+2. The story provides clear business or customer value.
+3. Acceptance criteria are defined.
+4. Dependencies and related requirements are identified.
+5. The story is small enough to complete within a sprint.
+6. The story can be estimated by the development team.
+7. Required information and resources are available.
+8. The Product Owner has prioritised the story.
+
+DEFINITION OF DONE (DoD)
+
+A user story is considered complete when:
+
+1. All agreed development tasks are completed.
+2. Code review is completed.
+3. Unit testing is successful.
+4. Integration testing is completed where applicable.
+5. All acceptance criteria are satisfied.
+6. No critical defects remain.
+7. Security and data validation checks are completed.
+8. The Product Owner accepts the completed functionality.
+9. Documentation is updated where necessary.
+10. The completed functionality is integrated into the application.
+
+CONCLUSION
+The Definition of Ready ensures that stories are properly prepared before development begins. The Definition of Done ensures that completed stories meet the required quality standards.

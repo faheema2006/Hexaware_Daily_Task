@@ -1,0 +1,40 @@
+PLANNING POKER DISCUSSION
+
+Planning Poker is a collaborative estimation method used by the Scrum team to estimate user stories.
+
+FIBONACCI VALUES
+
+1, 2, 3, 5, 8, 13
+
+SELECTED STORY
+
+US03 – Book an Appointment.
+
+TEAM ESTIMATES
+
+Developer 1: 5 story points
+Developer 2: 8 story points
+Developer 3: 13 story points
+
+DISCUSSION
+
+The first developer considered the basic booking process.
+The second developer considered slot availability and confirmation.
+The third developer considered concurrent booking and duplicate slot prevention.
+
+FINAL TEAM ESTIMATE
+
+The team discussed the differences and agreed on 8 story points.
+
+TOTAL BACKLOG ESTIMATE
+
+The sum of all 12 stories is 44 story points.
+
+STORY POINTS VERSUS HOURS
+
+Story points measure relative complexity, effort and uncertainty.
+Hours measure actual time spent on a task.
+A story point does not represent a fixed number of hours.
+
+CONCLUSION
+Planning Poker encourages team discussion and helps the team arrive at a shared estimate.

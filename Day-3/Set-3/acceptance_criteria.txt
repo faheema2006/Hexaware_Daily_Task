@@ -1,0 +1,43 @@
+ACCEPTANCE CRITERIA
+
+1. US01 – View Available Doctors
+
+Given: The patient opens the appointment booking application.
+When: The patient selects a medical department.
+Then: The application should display the doctors available in that department.
+
+2. US02 – View Appointment Slots
+
+Given: The patient selects a doctor.
+When: The patient opens the appointment schedule.
+Then: The application should display the available appointment dates and time slots.
+
+3. US03 – Book an Appointment
+
+Given: The patient has selected a doctor and an available appointment slot.
+When: The patient confirms the appointment.
+Then: The application should save the booking and display an appointment confirmation.
+
+4. US03 – Negative Scenario: Slot Already Taken
+
+Given: The patient has selected an appointment slot.
+When: Another patient books that same slot before the first patient confirms.
+Then: The application should reject the booking and display a message asking the patient to select another available slot.
+
+5. US05 – Reschedule an Appointment
+
+Given: The patient has an existing appointment.
+When: The patient selects another available slot and confirms the change.
+Then: The application should update the appointment date and time and display a confirmation.
+
+6. US06 – Cancel an Appointment
+
+Given: The patient has an upcoming appointment.
+When: The patient selects Cancel Appointment and confirms the cancellation.
+Then: The application should cancel the appointment and release the slot according to hospital policy.
+
+7. US06 – Negative Scenario: Invalid Cancellation
+
+Given: The appointment is already cancelled.
+When: The patient attempts to cancel it again.
+Then: The application should display a message stating that the appointment is already cancelled.
