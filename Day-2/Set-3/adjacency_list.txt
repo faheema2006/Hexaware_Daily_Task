@@ -1,0 +1,27 @@
+LOGISTICS NETWORK - GRAPH ADJACENCY LIST
+
+Central Depot: HUB01
+
+HUB01 -> HUB02, HUB03
+HUB02 -> HUB04, HUB05
+HUB03 -> HUB06
+HUB04 -> HUB07
+HUB05 -> HUB07
+HUB06 -> HUB08
+HUB07 -> HUB09
+HUB08 -> HUB10
+HUB09 -> HUB10
+HUB10 -> None
+
+Total Hubs: 10
+
+Example Route:
+HUB01 -> HUB02 -> HUB04 -> HUB07 -> HUB09 -> HUB10
+
+Shortest Route:
+HUB01 -> HUB03 -> HUB06 -> HUB08 -> HUB10
+
+Number of Hops: 4
+
+Graph Type: Directed Graph
+Traversal Algorithms: BFS and DFS

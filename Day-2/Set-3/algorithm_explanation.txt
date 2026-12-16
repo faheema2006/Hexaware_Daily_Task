@@ -1,0 +1,70 @@
+LOGISTICS NETWORK AND DELIVERY WINDOWS - ALGORITHM EXPLANATION
+
+TASK 1: BINARY SEARCH TREE
+
+A Binary Search Tree stores hub codes in an ordered structure.
+
+Insertion:
+Places a new hub according to its value.
+
+Search:
+Compares the target with the current node and moves left or right.
+
+Height:
+Calculated using the longest path from the root to a leaf.
+
+Sorted input:
+Sorted insertion creates a skewed tree. Its height becomes n, resulting in O(n) search and insertion in the worst case.
+
+Average time complexity: O(log n)
+Worst-case time complexity: O(n)
+
+TASK 2: HASH MAP
+
+A hash map stores parcel tracking numbers as keys and hub codes as values.
+
+A set stores each tracking number and hub combination.
+
+If the same combination appears again, it is reported as a duplicate scan.
+
+Average lookup time: O(1)
+Average duplicate checking: O(n) overall
+Space complexity: O(n)
+
+TASK 3: GRAPH
+
+An adjacency list represents the direct routes between hubs.
+
+BFS:
+Finds the shortest path in terms of number of hops in an unweighted graph.
+
+DFS:
+Visits all reachable hubs from the central depot.
+
+Time complexity of BFS: O(V + E)
+Time complexity of DFS: O(V + E)
+Space complexity: O(V)
+
+TASK 4: SLIDING WINDOW
+
+The algorithm examines every continuous four-hour period.
+
+It calculates the first window sum and updates it by removing the outgoing hour and adding the incoming hour.
+
+Time complexity: O(n)
+Space complexity: O(1)
+
+TASK 5: TWO POINTERS
+
+The route is normalized by removing separators and converting characters to uppercase.
+
+One pointer starts at the beginning and another at the end.
+
+The characters are compared while the pointers move toward the center.
+
+Time complexity: O(n)
+Space complexity: O(n) for the normalized route.
+
+CONCLUSION
+
+Binary Search Trees support hub management, hash maps support parcel tracking, graphs support route planning, sliding windows support delivery capacity analysis and two pointers support palindrome verification.
