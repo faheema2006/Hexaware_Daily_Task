@@ -1,0 +1,210 @@
+DIGITAL WALLET APPLICATION - Mid-Sprint Change Handling Using Agile Scrum
+
+1. Average velocity, Sprint Backlog and Sprint Goal
+
+Average velocity calculation
+
+Previous sprint velocities:
+
+| Sprint    | Velocity |
+| --------- | -------- |
+| Sprint 1  | 21       |
+| Sprint 2  | 24       |
+| Sprint 3  | 23       |
+| **Total** | **68**   |
+
+        Average Velocity = (21+24+23)/3
+                         = 68/3
+                         = 22.67
+                         ~23
+
+Therefore, the team can plan approximately **23 story points**.
+
+Product backlog
+
+| User story                    | Story points | Priority |
+| ----------------------------- | ------------ | -------- |
+| User login and authentication | 3            | High     |
+| View wallet balance           | 3            | High     |
+| Add money to wallet           | 5            | High     |
+| Transfer money                | 8            | High     |
+| Transaction history           | 4            | Medium   |
+| Notifications                 | 2            | Low      |
+| Refund to wallet              | 5            | High     |
+
+Selected sprint backlog
+
+| Selected story      | Points |
+| ------------------- | ------ |
+| User login          | 3      |
+| View wallet balance | 3      |
+| Add money           | 5      |
+| Transfer money      | 8      |
+| Transaction history | 4      |
+| **Total**           | **23** |
+
+Sprint Goal
+
+"To develop a secure digital wallet that allows users to log in, add money, transfer funds and view their wallet balance and transaction history within the 10-day sprint."
+
+The goal is measurable because the selected features must pass their acceptance criteria and Definition of Done before the sprint ends.
+
+2. Task breakdown and sprint board
+
+Three selected user stories are divided into smaller development tasks.
+
+| User story   | Task                      | Estimated hours |
+| ------------ | ------------------------- | --------------- |
+| User login   | Design login interface    | 3               |
+|              | Develop authentication    | 5               |
+|              | Write login tests         | 2               |
+| View balance | Design balance screen     | 2               |
+|              | Develop balance API       | 4               |
+|              | Test balance calculation  | 2               |
+| Add money    | Design add-money screen   | 3               |
+|              | Integrate payment service | 6               |
+|              | Validate transactions     | 3               |
+|              | Write unit tests          | 2               |
+
+Sprint board
+
+| To Do               | In Progress         | Done            |
+| ------------------- | ------------------- | --------------- |
+| Add-money testing   | Authentication      | Login interface |
+| Balance API testing | Balance API         | Login tests     |
+| Payment validation  | Payment integration | Balance screen  |
+
+The sprint board helps the team monitor task progress and identify delays.
+
+3. Daily stand-up – Day 3
+
+Three team members provide updates using Yesterday, Today and Impediment.
+
+| Member      | Yesterday                   | Today                        | Impediment                     |
+| ----------- | --------------------------- | ---------------------------- | ------------------------------ |
+| Developer 1 | Completed login UI          | Implement authentication     | No major impediment            |
+| Developer 2 | Designed balance screen     | Develop balance API          | Waiting for API specifications |
+| Developer 3 | Started payment integration | Continue payment integration | Payment sandbox is slow        |
+
+The Scrum Master records impediments and helps the developers resolve them.
+
+Impediment log
+
+| Impediment                 | Impact                 | Owner                      | Action                       |
+| -------------------------- | ---------------------- | -------------------------- | ---------------------------- |
+| Missing API specifications | Delays balance API     | Developer 2 / Scrum Master | Contact API team             |
+| Slow payment sandbox       | Delays payment testing | Developer 3 / Scrum Master | Coordinate with payment team |
+
+4. Backlog reprioritisation after refund request
+
+On Day 4, the Product Owner requests a new refund-to-wallet feature.
+
+Changes made
+
+| Change                      | User story          | Points |
+| --------------------------- | ------------------- | ------ |
+| Added                       | Refund to wallet    | 5      |
+| Removed from current sprint | Add money to wallet | 5      |
+
+The team swaps the five-point Add Money story with the five-point Refund story.
+
+Updated sprint backlog
+
+| User story          | Points |
+| ------------------- | ------ |
+| User login          | 3      |
+| View wallet balance | 3      |
+| Refund to wallet    | 5      |
+| Transfer money      | 8      |
+| Transaction history | 4      |
+| **Total**           | **23** |
+
+Who decides?
+
+- Product Owner: Decides backlog priority and business value.
+- Developers: Estimate the work and decide how much can be completed.
+- Scrum Master: Facilitates discussion and ensures Scrum practices are followed.
+
+The Sprint Goal remains protected by swapping work of similar size rather than simply adding extra scope.
+
+5. Sprint burndown chart
+
+Sample completed-points data for the 10-day sprint:
+
+| Day | Points completed | Remaining points |
+| --- | ---------------- | ---------------- |
+| 1   | 2                | 21               |
+| 2   | 2                | 19               |
+| 3   | 2                | 17               |
+| 4   | 0                | 17               |
+| 5   | 2                | 15               |
+| 6   | 3                | 12               |
+| 7   | 4                | 8                |
+| 8   | 3                | 5                |
+| 9   | 3                | 2                |
+| 10  | 2                | 0                |
+
+
+
+Interpretation
+
+- The team completed work steadily during the first three days.
+- On Day 4, progress stopped because of the scope-change discussion.
+- Progress improved between Days 6 and 8.
+- All 23 story points were completed by Day 10.
+
+The team successfully completed the sprint backlog.
+
+Note: The five-point scope swap on Day 4 keeps the total sprint scope unchanged.
+
+6. Sprint retrospective
+A retrospective helps the team identify improvements after the sprint.
+
+What went well?
+
+- Team members communicated effectively.
+- Most tasks were completed on time.
+- Developers supported each other.
+- The team handled the new refund requirement through discussion.
+
+What needs improvement?
+
+- API specifications should be available earlier.
+- Payment integration testing should start earlier.
+- Scope changes should be communicated clearly.
+
+Action items
+
+| Action item                                       | Owner            | Deadline           |
+| ------------------------------------------------- | ---------------- | ------------------ |
+| Prepare API specifications before sprint planning | Product Owner    | Before next sprint |
+| Start payment integration testing earlier         | Development Lead | Next sprint        |
+
+7. Definition of Done mapped to build pipeline
+
+The Definition of Done (DoD) is a checklist that ensures every completed feature meets the required quality standards.
+
+1. BUILD
+
+Compile code and generate application build.
+
+2. TEST
+
+Execute unit tests and integration tests. Fix failures.
+
+3. REVIEW
+
+Perform code review and verify coding standards.
+
+4. MERGE
+
+Merge approved code into the main branch.
+
+Pipeline mapping explanation
+
+1. Build: The application code is compiled to identify errors.
+2. Test: Automated unit and integration tests verify the functionality.
+3. Review: Developers review the code to ensure quality, security and maintainability.
+4. Merge: Once all checks pass and approval is obtained, the code is merged into the main branch.
+
+This pipeline ensures that only tested, reviewed and approved code becomes part of the application. It supports continuous integration and helps maintain the Definition of Done.

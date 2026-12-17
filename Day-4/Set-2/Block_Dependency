@@ -1,0 +1,170 @@
+AIRLINE WEB CHECK-IN - Blocked Dependency in Agile Scrum
+
+1. Team capacity calculation
+
+Given:
+
+- Team members = 6
+- Working days = 8
+- Working hours per day = 8
+- Focus factor = 70%
+
+                              Capacity = 6*8*8*0.70
+                                       = 268.8 hours
+ Assuming the team's average velocity is 30 story points per 10 working days:
+                       Expected points = 30*8\10
+                                       = 24 story points
+
+Therefore, the team can initially commit to approximately **24 story points**, subject to refinement against actual available capacity and historical velocity.
+
+2. Sprint Goal and story selection
+
+Sprint Goal
+
+"To deliver a reliable airline web check-in experience that allows passengers to check in, view their booking details and select seats within the sprint."
+
+Selected sprint backlog
+
+| User story               | Points | Priority |
+| ------------------------ | ------ | -------- |
+| Passenger login          | 3      | High     |
+| View booking details     | 5      | High     |
+| Web check-in             | 8      | High     |
+| Seat selection           | 5      | High     |
+| Boarding pass generation | 3      | Medium   |
+| **Total**                | **24** |          |
+
+Definition of Ready (DoR)
+
+A story is Ready when it has clear requirements, acceptance criteria, estimates, dependencies and required resources.
+
+| User story           | DoR check                                         |
+| -------------------- | ------------------------------------------------- |
+| Passenger login      | Login requirements and validation rules defined   |
+| View booking details | Booking API and data fields identified            |
+| Web check-in         | Check-in rules and acceptance criteria documented |
+| Seat selection       | Seat map and payment dependency identified        |
+| Boarding pass        | Boarding pass format and required details defined |
+
+Note: Seat-upgrade payment integration is dependent on the unavailable sandbox. The team must not treat that dependency as Ready until access or a suitable agreed test alternative is available.
+
+3. Impediment log
+
+Problem
+
+The payment-gateway sandbox becomes unavailable during the sprint. Therefore, the seat-upgrade story cannot be tested or completed as planned.
+
+| Field               | Details                                             |
+| ------------------- | --------------------------------------------------- |
+| Impediment          | Payment-gateway sandbox unavailable                 |
+| Impact              | Seat-upgrade development and testing delayed        |
+| Owner               | Scrum Master                                        |
+| Technical support   | Payment integration developer                       |
+| Escalation path     | Scrum Master → Payment team lead → Gateway provider |
+| Expected resolution | Within 1–2 working days (assumption)                |
+
+How the Scrum Master removes the impediment
+
+1. Contact the payment-gateway support team.
+2. Identify the cause of the sandbox failure.
+3. Escalate the issue to the technical team.
+4. Arrange an alternative mock or test environment if appropriate.
+5. Inform the Product Owner about the impact.
+6. Track the issue until the sandbox becomes available.
+
+The Scrum Master helps remove blockers and protects the team's progress.
+
+4. Backlog refinement session
+
+The team reviews the next sprint's top five stories.
+
+| Story             | Original estimate |
+| ----------------- | ----------------- |
+| Flight search     | 5                 |
+| Passenger profile | 3                 |
+| Seat upgrade      | 13                |
+| Meal selection    | 5                 |
+| Online payment    | 8                 |
+
+Splitting the oversized story
+
+The 13-point Seat Upgrade story is too large. It is divided into smaller stories:
+
+| Split story                  | Estimate |
+| ---------------------------- | -------- |
+| View available upgrade seats | 3        |
+| Select upgrade seat          | 3        |
+| Calculate upgrade price      | 2        |
+| Confirm upgrade              | 3        |
+| **Total**                    | **11**   |
+
+The original estimate of 13 points is reassessed to 11 points after splitting and clarifying the requirements.
+
+Refinement activities
+
+- Clarify acceptance criteria.
+- Identify dependencies.
+- Split oversized stories.
+- Estimate story points.
+- Reprioritise stories with the Product Owner.
+
+5. Sprint Review agenda and demonstration script
+
+Sprint Review agenda
+
+| Activity                       | Time       |
+| ------------------------------ | ---------- |
+| Welcome and sprint goal review | 5 minutes  |
+| Demonstrate passenger login    | 5 minutes  |
+| Demonstrate booking details    | 5 minutes  |
+| Demonstrate web check-in       | 10 minutes |
+| Review seat-selection status   | 5 minutes  |
+| Stakeholder feedback           | 10 minutes |
+| Discuss next steps             | 5 minutes  |
+
+Demonstration script
+
+Step 1: Open the airline website and log in using passenger credentials.
+
+Step 2: Display the passenger's booking details, including flight number and travel date.
+
+Step 3: Select the web check-in option and verify passenger information.
+
+Step 4: Display available seats and demonstrate seat selection where the functionality is complete.
+
+Step 5: Generate and display the boarding pass.
+
+Step 6: Explain that the seat-upgrade payment demonstration is blocked by the unavailable payment sandbox.
+
+The Product Owner and stakeholders provide feedback against the acceptance criteria.
+
+6. Asynchronous daily stand-up
+
+The team is distributed across two time zones.
+
+Written stand-up update
+
+| Member      | Yesterday                        | Today                       | Impediment                  |
+| ----------- | -------------------------------- | --------------------------- | --------------------------- |
+| Developer 1 | Completed login feature          | Test login functionality    | No blockers                 |
+| Developer 2 | Completed booking API            | Work on check-in feature    | Waiting for API response    |
+| Developer 3 | Started seat-upgrade integration | Investigate sandbox failure | Payment sandbox unavailable |
+
+Asynchronous stand-up process
+
+- Each member posts updates in the team's shared communication channel.
+- Updates include yesterday's work, today's plan and impediments.
+- Team members read updates at a suitable time in their respective time zones.
+- The Scrum Master follows up on blockers.
+
+Asynchronous vs Live stand-up
+
+| Asynchronous stand-up             | Live stand-up                        |
+| --------------------------------- | ------------------------------------ |
+| Updates are written               | Updates are spoken                   |
+| Suitable for different time zones | Requires common meeting time         |
+| Flexible participation            | Real-time participation              |
+| Less immediate discussion         | Immediate discussion                 |
+| Updates remain recorded           | Requires separate recording or notes |
+
+Both methods help maintain transparency and identify impediments.
