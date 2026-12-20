@@ -1,0 +1,124 @@
+
+HOSPITAL PATIENT RECORDS - NORMALIZATION TO 3NF
+
+ORIGINAL WIDE TABLE
+
+The original sheet stores patient details, address, doctor,
+department, visit date, diagnosis, prescription, bill amount
+and clinical notes in one table.
+
+This creates duplicate data and update, insertion and deletion
+anomalies.
+
+1. FIRST NORMAL FORM (1NF)
+
+- Each column must contain atomic values.
+- Each row represents one hospital visit.
+- Multiple diagnoses and prescriptions should not be stored
+  as repeating values in a single column.
+- VisitID is introduced as a unique primary key.
+
+2. SECOND NORMAL FORM (2NF)
+
+- Patient details are moved into the Patient table.
+- Doctor details are moved into the Doctor table.
+- Department details are moved into the Department table.
+- Visit-specific information remains in the Visit table.
+- This removes partial dependencies that can occur when the
+  original data uses a composite key.
+
+3. THIRD NORMAL FORM (3NF)
+
+- Patient information depends only on PatientID.
+- Doctor information depends only on DoctorID.
+- Department information depends only on DepartmentID.
+- Visit information depends only on VisitID.
+- Billing information depends only on BillingID.
+- Transitive dependency such as VisitID -> DoctorID ->
+  DepartmentName is removed by separating Department.
+
+TABLE RESPONSIBILITIES
+
+1. Patient:
+   Stores patient number, name, date of birth, phone and address.
+
+2. Doctor:
+   Stores doctor details and DepartmentID as a foreign key.
+
+3. Department:
+   Stores department name and location.
+
+4. Visit:
+   Stores patient visit date, diagnosis, prescription and status.
+
+5. Billing:
+   Stores invoice number, bill amount and payment status.
+
+KEYS
+
+Patient:
+- PatientID: Primary key.
+- PatientNumber: Candidate key and alternate unique key.
+
+Doctor:
+- DoctorID: Primary key.
+- DoctorNumber: Candidate key and alternate unique key.
+
+Department:
+- DepartmentID: Primary key.
+- DepartmentName: Candidate key and alternate unique key.
+
+Visit:
+- VisitID: Primary key.
+- PatientID and DoctorID: Foreign keys.
+
+Billing:
+- BillingID: Primary key.
+- InvoiceNumber: Candidate key and alternate unique key.
+- VisitID: Unique foreign key.
+
+THREE ASSUMPTIONS
+
+1. Each visit belongs to exactly one patient and is attended
+   by exactly one doctor. A patient and doctor can have many visits.
+
+2. Each doctor belongs to one department at a time.
+   A department can have multiple doctors.
+
+3. Each visit has at most one billing record in this simplified
+   model. Clinical notes can contain different fields depending
+   on the medical specialty, so they are stored as MongoDB documents.
+
+ALTER TABLE OPERATIONS AND EFFECTS
+
+1. ADD COLUMN:
+   ALTER TABLE Patient ADD insurance_id VARCHAR(30) NULL;
+
+   Effect:
+   Adds an optional insurance identifier. Existing records
+   receive NULL until an insurance ID is entered.
+
+2. RENAME TABLE:
+   Department is renamed to HospitalDepartment using sp_rename.
+
+   Effect:
+   The table name changes, but the stored data remains unchanged.
+   External queries and applications must use the new name.
+
+3. DROP CONSTRAINT:
+   A CHECK constraint is removed from the demonstration table
+   ConstraintDemo.
+
+   Effect:
+   The removed CHECK rule no longer restricts values in that
+   demonstration table. Production table constraints remain active.
+
+CONSTRAINTS
+
+- VisitDate must fall between 2000-01-01 and 2099-12-31.
+- BillAmount cannot be negative.
+- Visit status defaults to Open.
+- Valid visit statuses are Open, Completed and Cancelled.
+- Foreign keys protect relationships between tables.
+- NO ACTION on delete preserves hospital history.
+- ON UPDATE CASCADE maintains foreign-key consistency.
