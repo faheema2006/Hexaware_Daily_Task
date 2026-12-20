@@ -1,0 +1,32 @@
+erDiagram
+    CATEGORY ||--o{ PRODUCT : classifies
+    SUPPLIER ||--o{ PRODUCT : supplies
+    PRODUCT ||--o{ INVENTORY : has_stock_in
+    WAREHOUSE ||--o{ INVENTORY : stores
+
+    CATEGORY {
+        int CategoryID PK
+        string CategoryName UK
+    }
+    SUPPLIER {
+        int SupplierID PK
+        string SupplierName
+        string SupplierPhone UK
+    }
+    WAREHOUSE {
+        int WarehouseID PK
+        string WarehouseName UK
+    }
+    PRODUCT {
+        int ProductID PK
+        string SKU UK
+        string ProductName
+        int CategoryID FK
+        int SupplierID FK
+    }
+    INVENTORY {
+        int ProductID PK,FK
+        int WarehouseID PK,FK
+        int Quantity
+        int ReorderLevel
+    }
