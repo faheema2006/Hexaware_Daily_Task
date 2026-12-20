@@ -1,0 +1,9 @@
+WHY CUSTOMER ACTIVITY LOGS FIT MONGODB BETTER THAN SQL SERVER
+
+Customer activity logs are event-oriented documents. Each event can contain a customer identifier, event type, timestamp, channel, device or other event-specific details. MongoDB stores each event naturally as a document, so fields can evolve as new activity types are introduced without repeatedly altering a relational table.
+
+A capped MongoDB collection is useful for bounded activity history because it has a fixed maximum storage size and retains documents in insertion order, automatically overwriting older entries when its capacity is reached. This suits recent login and audit-style operational activity where a rolling window is useful.
+
+SQL Server remains the better choice for core banking data such as customers, branches and accounts because these records need relational integrity, unique account numbers, transactions and strong foreign-key constraints. MongoDB complements SQL Server for flexible, high-volume activity events; it does not replace the relational system of record.
+
+The sample capped collection is configured with a 1 MB size and a maximum of 10,000 documents. In a production bank, retention, durability, access control, encryption and regulatory audit requirements must be designed explicitly; a capped collection should not be treated as the sole permanent compliance archive.

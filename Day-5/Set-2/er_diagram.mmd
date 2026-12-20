@@ -1,0 +1,44 @@
+erDiagram
+    CUSTOMER ||--o{ ACCOUNT : owns
+    BRANCH ||--o{ ACCOUNT : holds
+    BRANCH ||--o{ RELATIONSHIP_MANAGER : employs
+    RELATIONSHIP_MANAGER o|--o{ ACCOUNT : manages
+    ACCOUNT_TYPE ||--o{ ACCOUNT : classifies
+
+    CUSTOMER {
+        int CustomerID PK
+        string CustomerName
+        string AddressLine
+        string City
+        string PostalCode
+        string Phone
+        string Email UK
+    }
+    BRANCH {
+        int BranchID PK
+        string BranchCode UK
+        string BranchName
+        string City
+    }
+    RELATIONSHIP_MANAGER {
+        int ManagerID PK
+        string EmployeeCode UK
+        string ManagerName
+        string Phone
+        int BranchID FK
+    }
+    ACCOUNT_TYPE {
+        int AccountTypeID PK
+        string AccountTypeName UK
+        string Description
+    }
+    ACCOUNT {
+        int AccountID PK
+        string AccountNumber UK
+        int CustomerID FK
+        int AccountTypeID FK
+        int BranchID FK
+        int ManagerID FK
+        decimal Balance
+        date OpenedDate
+    }

@@ -1,0 +1,41 @@
+BANK BRANCH ACCOUNTS — NORMALIZATION AND KEYS
+
+1. First Normal Form (1NF)
+- Store one value in each column; do not keep multiple accounts or transaction descriptions in one cell.
+- Each row represents one account.
+- Customer address is separated into atomic attributes such as AddressLine, City and PostalCode.
+- Customer activity is moved to a separate document collection because it is an event history, not a single attribute of an account.
+
+2. Second Normal Form (2NF)
+- Each relational table has a single-column primary key (IDENTITY key), so non-key attributes depend on the whole key.
+- Customer details depend on CustomerID; branch details depend on BranchID; manager details depend on ManagerID; account details depend on AccountID.
+
+3. Third Normal Form (3NF) / BCNF
+- Customer, Branch, RelationshipManager and AccountType facts are stored once in their own tables.
+- Account stores foreign keys rather than repeating customer, branch, manager and account-type names.
+- Every determinant in the listed relations is a candidate key, so the design also satisfies BCNF under the stated functional dependencies.
+
+Candidate keys
+- Customer: CustomerID (primary candidate key), Email (alternate candidate key).
+- Branch: BranchID (primary candidate key), BranchCode (alternate candidate key).
+- RelationshipManager: ManagerID (primary candidate key), EmployeeCode (alternate candidate key).
+- AccountType: AccountTypeID (primary candidate key), AccountTypeName (alternate candidate key).
+- Account: AccountID (primary candidate key), AccountNumber (alternate candidate key).
+
+Composite keys
+- The original sheet may appear to need a composite key such as (CustomerID, AccountNumber), but AccountNumber uniquely identifies an account in this design.
+- No composite primary key is required in the final 3NF schema. The relationship between customer and account is one-to-many.
+- If a bank instead permits account numbers to repeat across branches, a composite candidate key such as (BranchID, AccountNumber) could be used; this package assumes globally unique account numbers.
+
+Relationships
+- Customer 1-to-many Account.
+- Branch 1-to-many Account.
+- Branch 1-to-many RelationshipManager.
+- AccountType 1-to-many Account.
+- RelationshipManager 1-to-many Account; ManagerID is nullable so an account can remain when a manager leaves.
+
+Referential actions and justification
+- Customer, Branch and AccountType parent rows use NO ACTION on delete to prevent accidental removal of referenced banking records.
+- Deleting a manager sets ManagerID to NULL, preserving account history while allowing manager removal.
+- ON UPDATE CASCADE keeps foreign keys aligned if a referenced key is changed.
+- Balance has a CHECK constraint of Balance >= 0. It applies to all account types, including savings, as a conservative bank policy. SQL Server CHECK constraints cannot directly inspect AccountType in another table.
