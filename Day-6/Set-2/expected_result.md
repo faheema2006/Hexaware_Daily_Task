@@ -1,9 +1,9 @@
 
 # Set 2 – Insurance Policy Reporting
 
-## Schema Assumptions
+## Schema 
 
-The SQL queries use the following assumed tables:
+The SQL queries use the following tables:
 
 - customers: customer_id, customer_name, date_of_birth
 - products: product_id, product_name
@@ -19,9 +19,8 @@ Assumptions:
 - MongoDB collection name is claims_notes.
 - MongoDB date fields are stored as BSON Date values.
 
-Actual results depend on the records in the database.
 
-## SQL Expected Results
+## SQL Results
 
 ### 1. Policies Expiring in the Next 30 Days
 
@@ -126,7 +125,7 @@ HAVING COUNT(policy_id) > 1
 
 This selects customers who have more than one active policy after grouping.
 
-## MongoDB Expected Results
+## MongoDB Results
 
 ### 1. Claims Per Status
 
