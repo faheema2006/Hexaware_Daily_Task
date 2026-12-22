@@ -1,5 +1,5 @@
 
-HOSPITAL APPOINTMENT DESK - COMPLEXITY NOTES
+HOSPITAL APPOINTMENT DESK - COMPLEXITY
 
 TASK 1: SEARCHING
 
@@ -29,7 +29,7 @@ Quick Sort:
 - Average recursion space: O(log n)
 - Worst recursion space: O(n)
 
-Quick sort was faster in our test because it divides the data into smaller partitions.
+Quick sort was faster in the test because it divides the data into smaller partitions.
 
 TASK 3: DOUBLE BOOKING DETECTION
 
@@ -55,7 +55,7 @@ Queue:
 - Dequeue: O(n) because list.pop(0) shifts the remaining elements.
 - Space complexity: O(n)
 
-Stack follows LIFO, while Queue follows FIFO.
+Stack follows LIFO(Last In-First Out), while Queue follows FIFO(First In-First Out).
 
 TASK 5: DYNAMIC PROGRAMMING AND GREEDY
 
@@ -67,7 +67,7 @@ Greedy:
 - Time complexity: O(n log n), including sorting.
 - Space complexity: O(1) additional space for the scan, excluding sorting storage.
 
-Both algorithms found the maximum of 4 non-overlapping appointments in our test.
+Both algorithms found the maximum of 4 non-overlapping appointments in the test.
 
 CONCLUSION
 
