@@ -76,8 +76,8 @@ Space: O(1) auxiliary space.
 
 Divide and conquer divides the transaction amounts into smaller groups, finds their minimum and maximum, and combines the results.
 
-CONCLUSION
 
+CONCLUSION
 Binary search provides faster transaction lookup.
 Merge sort efficiently sorts statements.
 Hashing helps identify duplicate postings.
