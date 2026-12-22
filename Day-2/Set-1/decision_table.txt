@@ -27,5 +27,4 @@ Pattern: Two Pointers.
 Reason: A sorted list allows both pointers to move toward the target efficiently without checking every possible pair.
 
 CONCLUSION
-
 The selected data structures and algorithm patterns improve catalogue searching, SKU retrieval, deployment planning, traffic analysis and gift-card matching.
