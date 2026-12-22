@@ -21,11 +21,9 @@ Worst-case time complexity: O(n)
 
 TASK 2: HASH MAP
 
-A hash map stores parcel tracking numbers as keys and hub codes as values.
-
-A set stores each tracking number and hub combination.
-
-If the same combination appears again, it is reported as a duplicate scan.
+->A hash map stores parcel tracking numbers as keys and hub codes as values.
+->A set stores each tracking number and hub combination.
+->If the same combination appears again, it is reported as a duplicate scan.
 
 Average lookup time: O(1)
 Average duplicate checking: O(n) overall
@@ -47,24 +45,21 @@ Space complexity: O(V)
 
 TASK 4: SLIDING WINDOW
 
-The algorithm examines every continuous four-hour period.
-
-It calculates the first window sum and updates it by removing the outgoing hour and adding the incoming hour.
+->The algorithm examines every continuous four-hour period.
+->It calculates the first window sum and updates it by removing the outgoing hour and adding the incoming hour.
 
 Time complexity: O(n)
 Space complexity: O(1)
 
+
 TASK 5: TWO POINTERS
 
-The route is normalized by removing separators and converting characters to uppercase.
-
-One pointer starts at the beginning and another at the end.
-
-The characters are compared while the pointers move toward the center.
+->The route is normalized by removing separators and converting characters to uppercase.
+->One pointer starts at the beginning and another at the end.
+->The characters are compared while the pointers move toward the center.
 
 Time complexity: O(n)
 Space complexity: O(n) for the normalized route.
 
 CONCLUSION
-
 Binary Search Trees support hub management, hash maps support parcel tracking, graphs support route planning, sliding windows support delivery capacity analysis and two pointers support palindrome verification.
