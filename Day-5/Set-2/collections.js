@@ -1,6 +1,5 @@
 use("BankBranchDB");
 
-// Create a capped collection for bounded, append-oriented activity history.
 if (!db.getCollectionNames().includes("CustomerActivityLogs")) {
   db.createCollection("CustomerActivityLogs", {
     capped: true,
@@ -34,11 +33,8 @@ const logs = [
 
 db.CustomerActivityLogs.insertMany(logs);
 
-// Show the last five login events for one customer.
-// Capped collections preserve insertion order; $natural:-1 reads newest first.
 db.CustomerActivityLogs.find(
   { customerId: "CUST001", eventType: "login" }
 ).sort({ $natural: -1 }).limit(5);
 
-// Optional: inspect all activity records for the selected customer.
 db.CustomerActivityLogs.find({ customerId: "CUST001" }).sort({ eventTime: -1 });
