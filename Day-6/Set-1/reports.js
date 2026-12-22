@@ -1,14 +1,3 @@
-// Set 1 - Retail Sales Reporting
-// MongoDB aggregation pipelines (mongosh / MongoDB Compass).
-//
-// Assumed document model:
-// orders: {
-//   _id, customerId, orderDate, orderTotal,
-//   city, items: [{ productId, productName, category, quantity, unitPrice }]
-// }
-// Each order embeds its items and the customer's city.
-// Revenue = quantity * unitPrice.
-
 print("1. Month-wise sales");
 db.orders.aggregate([
   { $unwind: "$items" },

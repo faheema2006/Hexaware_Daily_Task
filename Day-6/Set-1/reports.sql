@@ -1,17 +1,3 @@
-/*
-Set 1 - Retail Sales Reporting
-SQL Server 2025 compatible
-Assumed schema:
-customers(customer_id, customer_name, city, created_at)
-products(product_id, product_name, category)
-orders(order_id, customer_id, order_date, order_total)
-order_items(order_item_id, order_id, product_id, quantity, unit_price)
-payments(payment_id, order_id, payment_date, amount, payment_status)
-
-Revenue is calculated as quantity * unit_price from order_items.
-If your database stores a different column name, update it consistently.
-*/
-
 -- 1. Top 5 products by revenue
 SELECT TOP (5)
     p.product_id,
