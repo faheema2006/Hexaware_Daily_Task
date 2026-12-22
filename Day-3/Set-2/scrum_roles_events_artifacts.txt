@@ -51,5 +51,4 @@ Definition of Done:
 The shared quality standard that must be met for work to be considered complete.
 
 CONCLUSION
-
 Scrum helps the Insurance Claims Portal team work collaboratively, deliver features incrementally, receive regular feedback and continuously improve product quality.
