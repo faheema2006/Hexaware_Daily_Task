@@ -5,14 +5,10 @@
 
 A hospital originally stores patient information, doctor details,
 department, visit details, diagnosis, prescription, billing and
-clinical notes in one wide table.
-
-The database is normalized into five SQL Server tables and
+clinical notes in one wide table.The database is normalized into five SQL Server tables and
 clinical notes are maintained as flexible MongoDB documents.
 
-
 Database name: HospitalClinicalNotes
-
 Collection name: clinical_notes
 
 ## Normalization
@@ -20,14 +16,13 @@ Collection name: clinical_notes
 The original wide table is normalized into 3NF.
 
 The five tables are:
-
 - Patient
 - Doctor
 - Department
 - Visit
 - Billing
 
-Clinical notes are stored separately in MongoDB because
+=>Clinical notes are stored separately in MongoDB because
 their structure can vary between medical specialties.
 
 ## Constraints
@@ -39,5 +34,3 @@ their structure can vary between medical specialties.
 - Visit status defaults to Open.
 - Unique constraints prevent duplicate patient numbers,
   doctor numbers and invoice numbers.
-
-

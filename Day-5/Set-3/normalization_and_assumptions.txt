@@ -1,17 +1,12 @@
-
 HOSPITAL PATIENT RECORDS - NORMALIZATION TO 3NF
 
-ORIGINAL WIDE TABLE
-
-The original sheet stores patient details, address, doctor,
+TABLE
+The sheet stores patient details, address, doctor,
 department, visit date, diagnosis, prescription, bill amount
-and clinical notes in one table.
-
-This creates duplicate data and update, insertion and deletion
+and clinical notes in one table.This creates duplicate data and update, insertion and deletion
 anomalies.
 
 1. FIRST NORMAL FORM (1NF)
-
 - Each column must contain atomic values.
 - Each row represents one hospital visit.
 - Multiple diagnoses and prescriptions should not be stored
@@ -19,7 +14,6 @@ anomalies.
 - VisitID is introduced as a unique primary key.
 
 2. SECOND NORMAL FORM (2NF)
-
 - Patient details are moved into the Patient table.
 - Doctor details are moved into the Doctor table.
 - Department details are moved into the Department table.
@@ -28,7 +22,6 @@ anomalies.
   original data uses a composite key.
 
 3. THIRD NORMAL FORM (3NF)
-
 - Patient information depends only on PatientID.
 - Doctor information depends only on DoctorID.
 - Department information depends only on DepartmentID.

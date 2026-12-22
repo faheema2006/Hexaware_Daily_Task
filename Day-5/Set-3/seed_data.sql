@@ -1,7 +1,5 @@
-
 USE HospitalPatientRecordsDB;
 GO
-
 INSERT INTO dbo.Patient
 (PatientNumber, FirstName, LastName, DateOfBirth, Phone, AddressLine, City, insurance_id)
 VALUES
@@ -11,14 +9,12 @@ VALUES
 ('PAT1004', 'Arun', 'Kumar', '2001-11-18', '9876501004', '6 Hill View', 'Tirunelveli', 'INS-D404'),
 ('PAT1005', 'Sara', 'Joseph', '1969-07-30', '9876501005', '22 Market Road', 'Trichy', NULL);
 GO
-
 INSERT INTO dbo.HospitalDepartment (DepartmentName, Location)
 VALUES
 ('Cardiology', 'Block A'),
 ('Orthopedics', 'Block B'),
 ('Neurology', 'Block C');
 GO
-
 INSERT INTO dbo.Doctor
 (DoctorNumber, FirstName, LastName, DepartmentID, Specialization)
 VALUES
@@ -27,7 +23,6 @@ VALUES
 ('DOC203', 'Priya', 'Das', 3, 'Neurology'),
 ('DOC204', 'Suresh', 'Reddy', 1, 'Interventional Cardiology');
 GO
-
 INSERT INTO dbo.Visit
 (PatientID, DoctorID, VisitDate, Diagnosis, Prescription, ClinicalNoteSummary, Status)
 VALUES
@@ -38,7 +33,6 @@ VALUES
 (5, 4, '2026-10-19', 'Arrhythmia', 'Follow-up medication', 'Heart rhythm monitoring', 'Completed'),
 (1, 4, '2026-12-15', 'Palpitations', 'Review after investigations', 'Follow-up visit', 'Open');
 GO
-
 INSERT INTO dbo.Billing
 (VisitID, InvoiceNumber, BillAmount, PaymentStatus)
 VALUES
@@ -49,15 +43,12 @@ VALUES
 (5, 'INV5005', 2100.00, 'Partially Paid'),
 (6, 'INV5006', 600.00, 'Pending');
 GO
-
 UPDATE dbo.Patient
 SET Phone = '9876501999'
 WHERE PatientNumber = 'PAT1003';
-
 DELETE FROM dbo.Billing
 WHERE InvoiceNumber = 'INV5006';
 GO
-
 SELECT DISTINCT
     p.PatientID,
     p.PatientNumber,
@@ -70,7 +61,6 @@ ON p.PatientID = v.PatientID
 WHERE v.VisitDate >= '2026-12-01'
 AND v.VisitDate < '2027-01-01'
 ORDER BY v.VisitDate;
-
 SELECT
     d.DoctorID,
     d.DoctorNumber,

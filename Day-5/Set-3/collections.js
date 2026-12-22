@@ -1,6 +1,4 @@
-
-use HospitalClinicalNotes
-
+db = db.getSiblingDB("HospitalClinicalNotes")
 db.createCollection("clinical_notes", {
     validator: {
         $jsonSchema: {
@@ -54,7 +52,6 @@ db.createCollection("clinical_notes", {
     validationLevel: "strict",
     validationAction: "error"
 })
-
 db.clinical_notes.insertMany([
     {
         patient_number: "PAT1001",
@@ -100,7 +97,6 @@ db.clinical_notes.insertMany([
         }
     }
 ])
-
 db.clinical_notes.find(
     { diagnosis: "Hypertension" },
     {
