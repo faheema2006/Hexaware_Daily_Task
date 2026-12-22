@@ -86,6 +86,7 @@ for p in range(3):
 
 trace = sample[:]
 width = 1
+
 for p in range(3):
     merged = []
     for k in range(0, len(trace), 2 * width):
@@ -113,6 +114,7 @@ print("All sorting results match:", bubble_result == merge_result == builtin_res
 
 seen = {}
 duplicates = []
+
 for o in orders:
     key = (o["customerId"], o["amount"], o["createdAt"][:16])
     if key in seen:
