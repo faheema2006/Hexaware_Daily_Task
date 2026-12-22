@@ -1,9 +1,3 @@
-
-// Set 2: Insurance Policy Reporting
-// Collection: claims_notes
-// Assumed fields: status, claimDate, settlementDate, damageCategory
-// Date fields should be stored as BSON Date values.
-
 print("1. Claims per status");
 
 db.claims_notes.aggregate([

@@ -1,15 +1,3 @@
-
--- Set 2: Insurance Policy Reporting
--- Assumed tables and columns:
--- customers(customer_id, customer_name, date_of_birth)
--- products(product_id, product_name)
--- agents(agent_id, agent_name)
--- policies(policy_id, policy_number, customer_id, product_id, agent_id,
---          start_date, expiry_date, annual_premium, policy_status)
--- premiums(premium_id, policy_id, amount_paid, payment_date, payment_status)
--- claims(claim_id, policy_id, claim_amount, claim_status, claim_date,
---        settlement_date, damage_category)
-
 -- 1. Policies expiring in the next 30 days
 SELECT p.policy_id, CONCAT('****', RIGHT(p.policy_number, 4)) AS masked_policy_number,
        c.customer_name, pr.product_name, p.expiry_date,
