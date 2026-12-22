@@ -1,4 +1,3 @@
-
 HOSPITAL APPOINTMENT DESK - COMPLEXITY
 
 TASK 1: SEARCHING
@@ -70,5 +69,4 @@ Greedy:
 Both algorithms found the maximum of 4 non-overlapping appointments in the test.
 
 CONCLUSION
-
 Different data structures and algorithms are useful for different operations. Binary search improves searching, quick sort improves sorting performance, sets help detect duplicate bookings, and stacks and queues manage patient flow. Dynamic programming and greedy scheduling produced the same maximum appointment count in our test.

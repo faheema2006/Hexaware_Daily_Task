@@ -1,4 +1,3 @@
-
 HOSPITAL APPOINTMENT DESK - SELECTION SORT TRACE
 
 Sorting order: Urgency first, then arrival time.
