@@ -14,6 +14,7 @@ Space Complexity: O(n) for the tree.
 Reason:
 BST supports efficient claim ID insertion and searching. Inorder traversal displays claim IDs in sorted order.
 
+
 TASK 2: HASHING
 
 Insertion and Lookup:
@@ -26,6 +27,7 @@ Space Complexity: O(n).
 
 Reason:
 Hashing allows fast duplicate checking. Normalization handles differences in letter case and spacing. Hash collisions are resolved internally by the dictionary.
+
 
 TASK 3: GRAPH
 
@@ -40,6 +42,7 @@ Space Complexity: O(V)
 Reason:
 Graphs represent claim approval dependencies. BFS finds the shortest path, while DFS detects circular dependencies.
 
+
 TASK 4: SLIDING WINDOW
 
 Time Complexity: O(n)
@@ -47,6 +50,7 @@ Space Complexity: O(1)
 
 Reason:
 The algorithm checks each day's claim count once and tracks the longest consecutive sequence exceeding 100.
+
 
 TASK 5: TWO POINTERS
 
