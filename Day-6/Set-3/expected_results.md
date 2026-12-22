@@ -4,7 +4,6 @@
 ## Schema Assumptions
 
 The SQL queries use these tables and columns:
-
 - subscribers: subscriber_id, subscriber_name, circle_id, plan_id
 - plans: plan_id, plan_name, data_limit_gb
 - circles: circle_id, circle_name
@@ -31,7 +30,7 @@ MongoDB fields:
 - plan_name
 - total_call_minutes
 
-Results are sorted by total call minutes in descending order.
+=>Results are sorted by total call minutes in descending order.
 
 ### 2. Subscribers Exceeding Their Data Limit
 
@@ -44,7 +43,7 @@ Results are sorted by total call minutes in descending order.
 - data_limit_gb
 - total_data_used_gb
 
-Only subscribers exceeding their data limit are displayed.
+=>Only subscribers exceeding their data limit are displayed.
 
 ### 3. Month-wise Revenue
 
@@ -56,7 +55,7 @@ Only subscribers exceeding their data limit are displayed.
 - invoice_month_label
 - monthly_revenue
 
-Results are grouped by year and month and arranged chronologically.
+=>Results are grouped by year and month and arranged chronologically.
 
 ### 4. Invoices Overdue by More Than 15 Days
 
@@ -72,7 +71,7 @@ Results are grouped by year and month and arranged chronologically.
 - overdue_days
 - due_date_status
 
-Invoice numbers are formatted with the INV- prefix and six-digit padding.
+=>Invoice numbers are formatted with the INV- prefix and six-digit padding.
 
 ### 5. Subscribers With No Usage
 
@@ -83,7 +82,7 @@ Invoice numbers are formatted with the INV- prefix and six-digit padding.
 - subscriber_name
 - plan_name
 
-A LEFT JOIN retains subscribers without matching usage records.
+=>A LEFT JOIN retains subscribers without matching usage records.
 
 ### 6. Average Revenue Per User (ARPU) by Circle
 
@@ -94,7 +93,7 @@ A LEFT JOIN retains subscribers without matching usage records.
 - circle_name
 - arpu
 
-ARPU is calculated as total paid invoice revenue divided by the number of distinct subscribers in that circle.
+=>ARPU is calculated as total paid invoice revenue divided by the number of distinct subscribers in that circle.
 
 ### 7. Plan Popularity
 
@@ -105,7 +104,7 @@ ARPU is calculated as total paid invoice revenue divided by the number of distin
 - plan_name
 - subscriber_count
 
-Plans are sorted from most popular to least popular.
+=>Plans are sorted from most popular to least popular.
 
 ### 8. Top 10 Data Consumers
 
@@ -116,18 +115,17 @@ Plans are sorted from most popular to least popular.
 - subscriber_name
 - total_data_used_gb
 
-Results are sorted by data usage in descending order.
+=>Results are sorted by data usage in descending order.
 
 ## NULL Behavior: SUM and AVG
 
 The NULL demonstration uses a LEFT JOIN to retain subscribers even when they have no usage records.
-
 - COUNT(*) counts all joined rows.
 - COUNT(data_used_gb) counts only non-NULL usage values.
 - SUM(data_used_gb) ignores NULL values.
 - AVG(data_used_gb) ignores NULL values when calculating the average.
 
-For subscribers with no usage rows, the LEFT JOIN produces a row with NULL usage values. Their SUM and AVG values are NULL.
+=>For subscribers with no usage rows, the LEFT JOIN produces a row with NULL usage values. Their SUM and AVG values are NULL.
 NULL is not treated as zero by SUM or AVG. Use COALESCE when a report specifically requires missing values to display as zero.
 
 ## MongoDB Aggregation Pipelines
@@ -139,7 +137,7 @@ NULL is not treated as zero by SUM or AVG. Use COALESCE when a report specifical
 - totalUsageMB
 - eventCount
 
-Groups usage events by hour and calculates total data usage and event count.
+=>Groups usage events by hour and calculates total data usage and event count.
 
 ### 2. Average Session Length
 
@@ -147,7 +145,7 @@ Groups usage events by hour and calculates total data usage and event count.
 - averageSessionMinutes
 - totalSessions
 
-Calculates the average session duration and total number of valid sessions.
+=>Calculates the average session duration and total number of valid sessions.
 
 ### 3. Busiest Cell Tower
 
@@ -156,7 +154,7 @@ Calculates the average session duration and total number of valid sessions.
 - totalEvents
 - totalUsageMB
 
-Groups events by cell tower and identifies the tower with the highest event count.
+=>Groups events by cell tower and identifies the tower with the highest event count.
 
 ## Files
 

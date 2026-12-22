@@ -1,5 +1,4 @@
 print("1. Hourly usage");
-
 db.usage_events.aggregate([
   {
     $match: {
@@ -30,9 +29,7 @@ db.usage_events.aggregate([
     }
   }
 ]);
-
 print("2. Average session length");
-
 db.usage_events.aggregate([
   {
     $match: {
@@ -58,9 +55,7 @@ db.usage_events.aggregate([
     }
   }
 ]);
-
 print("3. Busiest cell tower");
-
 db.usage_events.aggregate([
   {
     $match: {
