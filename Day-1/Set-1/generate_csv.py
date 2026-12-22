@@ -1,10 +1,8 @@
 import csv
 import random
 from datetime import datetime, timedelta
-
 random.seed(42)
 start = datetime(2026, 12, 1)
-
 with open("orders.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["orderId", "customerId", "amount", "createdAt"])
@@ -19,5 +17,4 @@ with open("orders.csv", "w", newline="") as f:
             random.choice([100, 200, 300, 500, 750, 1000]),
             date.strftime("%Y-%m-%d %H:%M:%S")
         ])
-
 print("50,000 orders generated successfully!")
