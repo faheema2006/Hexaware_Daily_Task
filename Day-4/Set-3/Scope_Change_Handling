@@ -1,17 +1,15 @@
-E-LEARNING PLATFORM: SCOPE CHANGE HANDLING IN AGILE SCRUM
+**E-LEARNING PLATFORM: SCOPE CHANGE HANDLING IN AGILE SCRUM**
 
 Scenario: On Day 6 of a 10-day sprint, the Product Owner requests a new Certificate Download feature.
 
-1. Sprint Planning and Sprint Goal
+**1. Sprint Planning and Sprint Goal**
 
 Given:
-
 - Previous sprint velocity = 30 story points.
 - Sprint duration = 10 working days.
 - Team plans work based on the previous velocity.
 
 Sample Product Backlog:
-
 | User Story         | Story Points |
 | ------------------ | ------------ |
 | Course catalog     | 5            |
@@ -23,69 +21,60 @@ Sample Product Backlog:
 | **Total**          | **30**       |
 
 Selected Sprint Backlog:
-
 All six stories are selected, totaling 30 story points.
 
 Sprint Goal:
-
 "Develop a functional e-learning platform that allows learners to browse courses, enroll, watch video lessons, complete quizzes, track progress, and manage their profiles."
 
-2. Impact of the New Certificate Download Request
+**2. Impact of the New Certificate Download Request**
 
 On Day 6, the Product Owner requests a Certificate Download feature.
 
 Impact Analysis:
-
 - The new feature requires additional development and testing.
 - The team checks its remaining capacity before accepting the change.
 - A lower-priority story may be exchanged for the certificate feature.
 - The team protects the original Sprint Goal and avoids overloading developers.
 
 Example Change:
-
 | Action       | User Story           | Points |
 | ------------ | -------------------- | ------ |
 | Add          | Certificate download | 5      |
 | Remove       | Learner profile      | 3      |
 | Reduce scope | Progress tracking    | 2      |
 
-The team can negotiate a suitable scope adjustment with the Product Owner while preserving the Sprint Goal. Any remaining work is returned to the Product Backlog.
+=>The team can negotiate a suitable scope adjustment with the Product Owner while preserving the Sprint Goal. Any remaining work is returned to the Product Backlog.
 
 Who decides?
-
 - Product Owner: Prioritizes the Product Backlog.
 - Developers: Decide how much work can be completed.
 - Scrum Master: Facilitates discussion and removes impediments.
 
 The Product Owner cannot unilaterally force new work into the Sprint. The Sprint may be cancelled only if its Sprint Goal becomes obsolete.
 
-3. Daily Stand-up: Blocked Developer
+**3. Daily Stand-up: Blocked Developer**
 
 Developer Update:
-
 - Yesterday: Completed the video lesson interface and started API integration.
 - Today: Plan to complete API integration and write unit tests.
 - Impediment: Blocked because the API contract from the backend team is missing.
 
 Scrum Master Follow-up:
-
 - Contact the backend team to obtain the API contract.
 - Arrange a discussion between frontend and backend developers.
 - Track the issue in the impediment log.
 - Follow up until the dependency is resolved.
 
 Impediment Log:
-
 | Description          | Owner             | Action                          |
 | -------------------- | ----------------- | ------------------------------- |
 | Missing API contract | Scrum Master      | Contact backend team            |
 | Integration blocked  | Backend developer | Provide API details             |
 | Testing delayed      | Developer         | Resume testing after resolution |
 
-4. Velocity Calculation
+**4. Velocity Calculation**
 
 Example completed-points data:
-
 | User Story         | Story Points | Status        |
 | ------------------ | ------------ | ------------- |
 | Course catalog     | 8            | Completed     |
@@ -96,25 +85,21 @@ Example completed-points data:
 | Progress tracking  | 4            | Not completed |
 
 Calculation:
-
-Completed story points:
-    8+5+5+3=21 
-
+          Completed story points:
+               8+5+5+3=21 
 Sprint Velocity = 21 Story Points
 
 Explanation:
-
 - Only fully completed stories count toward velocity.
 - The video lessons story is 80% complete, but it does not meet the Definition of Done.
 - Therefore, its 5 points are not included.
 - The unfinished story returns to the Product Backlog for future planning.
 
-Final velocity: 21 points
+=>Final velocity: 21 points
 
-5. Sprint Retrospective – Start, Stop, Continue
+**5. Sprint Retrospective – Start, Stop, Continue**
 
 The retrospective helps the team identify improvements for the next sprint.
-
 | Category     | Points                                                      |
 | ------------ | ----------------------------------------------------------- |
 | **Start**    | Start discussing API dependencies before the sprint begins. |
@@ -122,7 +107,6 @@ The retrospective helps the team identify improvements for the next sprint.
 | **Continue** | Continue daily stand-ups and regular code reviews.          |
 
 Three SMART Action Items:
-
 | Action                                       | Owner         | Target                 |
 | -------------------------------------------- | ------------- | ---------------------- |
 | Prepare API contracts before sprint planning | Backend Lead  | Before next sprint     |
@@ -131,32 +115,22 @@ Three SMART Action Items:
 
 These actions are specific, measurable, achievable, relevant, and time-bound.
 
-6. Role of Automation in Definition of Done
+**6. Role of Automation in Definition of Done**
 
 Automation helps the team maintain software quality and complete work efficiently.
 
 Important automation practices:
-
 1. Unit Testing: Automatically checks whether individual components work correctly.
 2. Code Linting: Detects coding errors and maintains coding standards.
 3. Continuous Integration Pipeline: Automatically builds and tests code whenever developers submit changes.
 4. Automated Testing: Identifies defects before the software is released.
 
-Automation Pipeline Diagram:
+Automation Pipeline:
+1.Code Commit - Developer submits code
+2.Build - Compile and build application
+3.Automated Tests - Run unit and integration tests
+4.Code Review and Linting - Check code quality and standards
+5.Merge - Merge only after required checks pass
 
-Code Commit
-Developer submits code
-
-Build
-Compile and build application
-
-Automated Tests
-Run unit and integration tests
-
-Code Review and Linting
-Check code quality and standards
-
-Merge
-Merge only after required checks pass
-
-Conclusion: Automation improves code quality, reduces manual errors, saves time, and ensures that every completed story meets the Definition of Done.
+Conclusion: 
+Automation improves code quality, reduces manual errors, saves time, and ensures that every completed story meets the Definition of Done.
