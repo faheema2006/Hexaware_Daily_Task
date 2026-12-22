@@ -9,6 +9,7 @@ A user story is ready for development when:
 5. The story is estimated by the team.
 6. Required information is available.
 
+
 DEFINITION OF DONE (DoD)
 
 A user story is considered complete when:

@@ -156,4 +156,3 @@ Three epics created:
 3. Delivery Tracking
 
 All 12 user stories are associated with these three epics. Their priorities and story points are recorded in the Jira backlog.
-
