@@ -10,34 +10,6 @@ clinical notes in one wide table.
 The database is normalized into five SQL Server tables and
 clinical notes are maintained as flexible MongoDB documents.
 
-## Deliverables
-
-1. schema.sql
-2. seed_data.sql
-3. collections.js
-4. er_diagram.mmd
-5. normalization_and_assumptions.txt
-6. README.md
-
-## SQL Server Execution
-
-1. Open SQL Server Management Studio.
-2. Open schema.sql.
-3. Execute the script.
-4. Open seed_data.sql.
-5. Execute the script.
-6. Check the Patient, Doctor, HospitalDepartment, Visit
-   and Billing tables.
-
-Database name: HospitalPatientRecordsDB
-
-## MongoDB Execution
-
-1. Open MongoDB Shell (mongosh).
-2. Open collections.js.
-3. Execute the commands.
-4. Check the clinical_notes collection.
-5. Run the diagnosis query to retrieve Hypertension notes.
 
 Database name: HospitalClinicalNotes
 
