@@ -22,7 +22,6 @@ db.orders.aggregate([
   },
   { $sort: { year: 1, month: 1 } }
 ]);
-
 print("2. Top products by revenue");
 db.orders.aggregate([
   { $unwind: "$items" },
@@ -46,7 +45,6 @@ db.orders.aggregate([
     }
   }
 ]);
-
 print("3. Average basket value by city");
 db.orders.aggregate([
   {
