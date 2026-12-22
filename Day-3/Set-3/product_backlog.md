@@ -1,4 +1,5 @@
-Product Vision Statement
+**Product Vision Statement**
+
 The vision of the Hospital Appointment Booking Application is to provide patients with a simple, secure and convenient mobile platform to book, reschedule and cancel doctor appointments. It also provides appointment reminders and updated doctor availability, reducing waiting time and improving the overall hospital experience.
 
 Stakeholder Identification and Mapping
