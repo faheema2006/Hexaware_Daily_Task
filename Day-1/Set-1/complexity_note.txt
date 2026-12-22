@@ -1,4 +1,4 @@
-RETAIL ORDER DESK – COMPLEXITY AND DATA-STRUCTURE NOTE
+RETAIL ORDER DESK – COMPLEXITY AND DATA-STRUCTURE
 
 1. Searching
 Linear search checks records one by one: O(n) time and O(1) extra space. It works on unsorted data.
@@ -19,9 +19,3 @@ A queue is FIFO and supports dispatch order. The custom list queue uses O(n) deq
 5. Refund
 Greedy repeatedly chooses the largest denomination not exceeding the remaining amount. Its time is O(k + number of coins), where k is the number of denominations; it is not optimal for every denomination system.
 Dynamic programming for amount A and k denominations takes O(Ak) time and O(A) space. For denominations [1, 3, 4] and amount 6, greedy uses 4+1+1 (3 coins), while DP finds 3+3 (2 coins).
-
-DATA-STRUCTURE RATIONALE
-Use a sorted order-ID index for fast repeated order lookup; a hash table for duplicate detection; a stack for reversing the latest edit; and a FIFO queue for fair dispatch order. Use merge sort or Python's built-in sort for large order rankings rather than quadratic bubble sort.
-
-NOTE
-Run main.py in the same folder as orders.csv. If orders.csv is absent, the program creates 50,000 sample orders. Benchmark timings depend on the computer and should be reported from your own run.
