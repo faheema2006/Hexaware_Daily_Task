@@ -3,7 +3,7 @@
 
 ## Schema Assumptions
 
-The SQL queries use these assumed tables and columns:
+The SQL queries use these tables and columns:
 
 - subscribers: subscriber_id, subscriber_name, circle_id, plan_id
 - plans: plan_id, plan_name, data_limit_gb
@@ -13,21 +13,20 @@ The SQL queries use these assumed tables and columns:
 
 MongoDB collection: usage_events
 
-Assumed MongoDB fields:
+MongoDB fields:
 - eventTime
 - sessionDurationMinutes
 - cellTower
 - dataUsedMB
 
-Date fields should be stored as BSON Date values.
 
-## SQL Queries and Expected Outputs
+## SQL Queries and Outputs
 
 ### 1. Total Call Minutes Per Plan
 
 **Purpose:** Calculate the total call duration for subscribers using each plan.
 
-**Expected columns:**
+**Columns:**
 - plan_id
 - plan_name
 - total_call_minutes
@@ -38,7 +37,7 @@ Results are sorted by total call minutes in descending order.
 
 **Purpose:** Identify subscribers whose total data usage is greater than their plan's data limit.
 
-**Expected columns:**
+**Columns:**
 - subscriber_id
 - subscriber_name
 - plan_name
@@ -51,7 +50,7 @@ Only subscribers exceeding their data limit are displayed.
 
 **Purpose:** Calculate the revenue received each month from paid invoices.
 
-**Expected columns:**
+**Columns:**
 - invoice_year
 - invoice_month
 - invoice_month_label
@@ -63,7 +62,7 @@ Results are grouped by year and month and arranged chronologically.
 
 **Purpose:** Identify unpaid invoices whose due date is more than 15 days before the current date.
 
-**Expected columns:**
+**Columns:**
 - invoice_id
 - formatted_invoice_number
 - subscriber_id
@@ -79,7 +78,7 @@ Invoice numbers are formatted with the INV- prefix and six-digit padding.
 
 **Purpose:** Find subscribers who do not have any matching call records.
 
-**Expected columns:**
+**Columns:**
 - subscriber_id
 - subscriber_name
 - plan_name
@@ -90,7 +89,7 @@ A LEFT JOIN retains subscribers without matching usage records.
 
 **Purpose:** Calculate average paid invoice revenue per subscriber in each circle.
 
-**Expected columns:**
+**Columns:**
 - circle_id
 - circle_name
 - arpu
@@ -101,7 +100,7 @@ ARPU is calculated as total paid invoice revenue divided by the number of distin
 
 **Purpose:** Count the subscribers registered under each plan.
 
-**Expected columns:**
+**Columns:**
 - plan_id
 - plan_name
 - subscriber_count
@@ -112,7 +111,7 @@ Plans are sorted from most popular to least popular.
 
 **Purpose:** Identify the ten subscribers with the highest total data usage.
 
-**Expected columns:**
+**Columns:**
 - subscriber_id
 - subscriber_name
 - total_data_used_gb
@@ -129,14 +128,13 @@ The NULL demonstration uses a LEFT JOIN to retain subscribers even when they hav
 - AVG(data_used_gb) ignores NULL values when calculating the average.
 
 For subscribers with no usage rows, the LEFT JOIN produces a row with NULL usage values. Their SUM and AVG values are NULL.
-
 NULL is not treated as zero by SUM or AVG. Use COALESCE when a report specifically requires missing values to display as zero.
 
 ## MongoDB Aggregation Pipelines
 
 ### 1. Hourly Usage
 
-**Expected fields:**
+**Fields:**
 - hour
 - totalUsageMB
 - eventCount
@@ -145,7 +143,7 @@ Groups usage events by hour and calculates total data usage and event count.
 
 ### 2. Average Session Length
 
-**Expected fields:**
+**Fields:**
 - averageSessionMinutes
 - totalSessions
 
@@ -153,14 +151,14 @@ Calculates the average session duration and total number of valid sessions.
 
 ### 3. Busiest Cell Tower
 
-**Expected fields:**
+**Fields:**
 - cellTower
 - totalEvents
 - totalUsageMB
 
 Groups events by cell tower and identifies the tower with the highest event count.
 
-## Deliverables
+## Files
 
 - reports.sql – SQL reporting queries and NULL demonstration.
 - reports.js – Three MongoDB aggregation pipelines.
