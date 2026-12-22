@@ -1,5 +1,4 @@
 use("BankBranchDB");
-
 if (!db.getCollectionNames().includes("CustomerActivityLogs")) {
   db.createCollection("CustomerActivityLogs", {
     capped: true,
@@ -7,7 +6,6 @@ if (!db.getCollectionNames().includes("CustomerActivityLogs")) {
     max: 10000
   });
 }
-
 const logs = [
   { customerId: "CUST001", eventType: "login", eventTime: ISODate("2026-12-18T08:10:00Z"), channel: "mobile", details: "Successful mobile login" },
   { customerId: "CUST002", eventType: "login", eventTime: ISODate("2026-12-18T08:22:00Z"), channel: "web", details: "Successful web login" },
@@ -30,11 +28,8 @@ const logs = [
   { customerId: "CUST001", eventType: "login", eventTime: ISODate("2026-12-20T11:45:00Z"), channel: "mobile", details: "Successful mobile login" },
   { customerId: "CUST002", eventType: "login", eventTime: ISODate("2026-12-20T12:30:00Z"), channel: "web", details: "Successful web login" }
 ];
-
 db.CustomerActivityLogs.insertMany(logs);
-
 db.CustomerActivityLogs.find(
   { customerId: "CUST001", eventType: "login" }
 ).sort({ $natural: -1 }).limit(5);
-
 db.CustomerActivityLogs.find({ customerId: "CUST001" }).sort({ eventTime: -1 });

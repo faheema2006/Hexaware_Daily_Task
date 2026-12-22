@@ -8,4 +8,3 @@
 - `normalization_and_keys.txt` — 1NF, 2NF, 3NF/BCNF explanation, candidate keys and composite-key discussion.
 - `mongodb_justification.txt` — why activity logs are suitable for MongoDB.
 - `er_diagram.mmd` — Mermaid ER diagram source.
-

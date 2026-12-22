@@ -1,6 +1,5 @@
 USE BankBranchDB;
 GO
-
 INSERT INTO dbo.Customer (CustomerName, AddressLine, City, PostalCode, Phone, Email) VALUES
 (N'Aarav Kumar', N'12 Lake Road', N'Chennai', '600001', '9000000001', 'aarav@example.com'),
 (N'Diya Sharma', N'8 Green Street', N'Chennai', '600002', '9000000002', 'diya@example.com'),
@@ -12,13 +11,11 @@ INSERT INTO dbo.Customer (CustomerName, AddressLine, City, PostalCode, Phone, Em
 (N'Sara Joseph', N'16 Church Lane', N'Tirunelveli', '627002', '9000000008', 'sara@example.com'),
 (N'Neil Thomas', N'28 Hill Road', N'Coimbatore', '641002', '9000000009', 'neil@example.com'),
 (N'Pooja Nair', N'5 Garden Street', N'Chennai', '600004', '9000000010', 'pooja@example.com');
-
 INSERT INTO dbo.Branch (BranchCode, BranchName, City) VALUES
 ('CHN001', N'Central Chennai Branch', N'Chennai'),
 ('MDU001', N'Madurai Main Branch', N'Madurai'),
 ('TNV001', N'Tirunelveli Branch', N'Tirunelveli'),
 ('CBE001', N'Coimbatore Branch', N'Coimbatore');
-
 INSERT INTO dbo.RelationshipManager (EmployeeCode, ManagerName, Phone, BranchID)
 SELECT v.EmployeeCode, v.ManagerName, v.Phone, b.BranchID
 FROM (VALUES
@@ -29,13 +26,11 @@ FROM (VALUES
     ('RM401', N'Nisha Paul', '9100000005', 'CBE001')
 ) v(EmployeeCode, ManagerName, Phone, BranchCode)
 JOIN dbo.Branch b ON b.BranchCode = v.BranchCode;
-
 INSERT INTO dbo.AccountType (AccountTypeName, Description) VALUES
 (N'Savings', N'Personal savings account'),
 (N'Current', N'Business and current account'),
 (N'Salary', N'Salary deposit account'),
 (N'Fixed Deposit', N'Term deposit account');
-
 INSERT INTO dbo.Account
     (AccountNumber, CustomerID, AccountTypeID, BranchID, ManagerID, Balance, OpenedDate)
 SELECT v.AccountNumber, c.CustomerID, at.AccountTypeID, b.BranchID, rm.ManagerID, v.Balance, v.OpenedDate
@@ -58,13 +53,9 @@ JOIN dbo.AccountType at ON at.AccountTypeName = v.AccountTypeName
 JOIN dbo.Branch b ON b.BranchCode = v.BranchCode
 JOIN dbo.RelationshipManager rm ON rm.EmployeeCode = v.EmployeeCode;
 GO
-
--- Sample SELECT statements using WHERE, AND, OR, IN and BETWEEN.
--- Example last completed calendar quarter: 1 July 2026 through 30 September 2026.
 DECLARE @QuarterStart DATE = '2026-07-01';
 DECLARE @QuarterEnd DATE = '2026-09-30';
 DECLARE @BalanceThreshold DECIMAL(18,2) = 30000.00;
-
 SELECT a.AccountNumber, c.CustomerName, at.AccountTypeName, b.BranchName,
        a.Balance, a.OpenedDate
 FROM dbo.Account a
@@ -73,26 +64,19 @@ JOIN dbo.AccountType at ON at.AccountTypeID = a.AccountTypeID
 JOIN dbo.Branch b ON b.BranchID = a.BranchID
 WHERE a.OpenedDate BETWEEN @QuarterStart AND @QuarterEnd
   AND a.Balance > @BalanceThreshold;
-
 SELECT AccountNumber, Balance, OpenedDate
 FROM dbo.Account
 WHERE Balance > 50000 AND AccountTypeID IN
       (SELECT AccountTypeID FROM dbo.AccountType WHERE AccountTypeName IN (N'Savings', N'Current'));
-
 SELECT AccountNumber, Balance
 FROM dbo.Account
 WHERE Balance BETWEEN 25000 AND 60000
    OR AccountTypeID = (SELECT AccountTypeID FROM dbo.AccountType WHERE AccountTypeName = N'Fixed Deposit');
-
--- Sample update and delete using WHERE clauses.
 UPDATE dbo.Customer
 SET Phone = '9000000099'
 WHERE Email = 'aarav@example.com';
-
 SELECT * FROM dbo.Customer WHERE Email = 'aarav@example.com';
-
 DELETE FROM dbo.Account
 WHERE AccountNumber = '100000000012';
-
 SELECT * FROM dbo.Account WHERE AccountNumber = '100000000012';
 GO
