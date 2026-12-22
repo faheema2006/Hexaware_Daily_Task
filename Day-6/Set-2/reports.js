@@ -1,5 +1,4 @@
 print("1. Claims per status");
-
 db.claims_notes.aggregate([
   { $match: { status: { $type: "string" } } },
   {
@@ -17,9 +16,7 @@ db.claims_notes.aggregate([
     }
   }
 ]);
-
 print("2. Average settlement time in days");
-
 db.claims_notes.aggregate([
   {
     $match: {
@@ -53,9 +50,7 @@ db.claims_notes.aggregate([
     }
   }
 ]);
-
 print("3. Top three damage categories");
-
 db.claims_notes.aggregate([
   { $match: { damageCategory: { $type: "string" } } },
   {

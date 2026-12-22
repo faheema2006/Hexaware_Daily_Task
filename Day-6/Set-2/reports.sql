@@ -1,4 +1,3 @@
--- 1. Policies expiring in the next 30 days
 SELECT p.policy_id, CONCAT('****', RIGHT(p.policy_number, 4)) AS masked_policy_number,
        c.customer_name, pr.product_name, p.expiry_date,
        DATEDIFF(DAY, CAST(GETDATE() AS DATE), p.expiry_date) AS days_until_expiry
@@ -8,8 +7,6 @@ JOIN products pr ON pr.product_id = p.product_id
 WHERE p.expiry_date >= CAST(GETDATE() AS DATE)
   AND p.expiry_date < DATEADD(DAY, 31, CAST(GETDATE() AS DATE))
 ORDER BY p.expiry_date;
-
--- 2. Premium collected per product
 SELECT pr.product_id, pr.product_name,
        ROUND(SUM(pm.amount_paid), 2) AS premium_collected
 FROM products pr
@@ -18,8 +15,6 @@ JOIN premiums pm ON pm.policy_id = p.policy_id
 WHERE pm.payment_status = 'Collected'
 GROUP BY pr.product_id, pr.product_name
 ORDER BY premium_collected DESC;
-
--- 3. Customers with more than one active policy
 SELECT c.customer_id, c.customer_name,
        COUNT(p.policy_id) AS active_policy_count
 FROM customers c
@@ -28,8 +23,6 @@ WHERE p.policy_status = 'Active'
 GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(p.policy_id) > 1
 ORDER BY active_policy_count DESC;
-
--- 4. Claim ratio per product
 WITH ProductClaims AS (
     SELECT p.product_id, SUM(cl.claim_amount) AS total_claim_amount
     FROM policies p
@@ -52,8 +45,6 @@ FROM products pr
 LEFT JOIN ProductClaims pc ON pc.product_id = pr.product_id
 LEFT JOIN ProductPremiums pp ON pp.product_id = pr.product_id
 ORDER BY claim_ratio_percent DESC;
-
--- 5. Policies without claims
 SELECT p.policy_id, CONCAT('****', RIGHT(p.policy_number, 4)) AS masked_policy_number,
        c.customer_name, pr.product_name, p.policy_status
 FROM policies p
@@ -62,8 +53,6 @@ JOIN products pr ON pr.product_id = p.product_id
 LEFT JOIN claims cl ON cl.policy_id = p.policy_id
 WHERE cl.claim_id IS NULL
 ORDER BY p.policy_id;
-
--- 6. Average premium by customer age band
 WITH CustomerAge AS (
     SELECT c.customer_id,
            CASE
@@ -95,8 +84,6 @@ GROUP BY
         ELSE '55 and above'
     END
 ORDER BY age_band;
-
--- 7. Monthly new policies
 SELECT YEAR(start_date) AS policy_year,
        MONTH(start_date) AS policy_month,
        FORMAT(start_date, 'yyyy-MM') AS policy_month_label,
@@ -104,8 +91,6 @@ SELECT YEAR(start_date) AS policy_year,
 FROM policies
 GROUP BY YEAR(start_date), MONTH(start_date), FORMAT(start_date, 'yyyy-MM')
 ORDER BY policy_year, policy_month;
-
--- 8. Top 5 agents by collected premium
 SELECT TOP (5) a.agent_id, a.agent_name,
        ROUND(SUM(pm.amount_paid), 2) AS premium_collected
 FROM agents a
@@ -114,8 +99,6 @@ JOIN premiums pm ON pm.policy_id = p.policy_id
 WHERE pm.payment_status = 'Collected'
 GROUP BY a.agent_id, a.agent_name
 ORDER BY premium_collected DESC;
-
--- WHERE filters rows; HAVING filters grouped results
 SELECT c.customer_id, c.customer_name,
        COUNT(p.policy_id) AS active_policy_count
 FROM customers c
@@ -123,8 +106,6 @@ JOIN policies p ON p.customer_id = c.customer_id
 WHERE p.policy_status = 'Active'
 GROUP BY c.customer_id, c.customer_name
 HAVING COUNT(p.policy_id) > 1;
-
--- Policy age band and masked policy number
 SELECT p.policy_id,
        CONCAT('****', RIGHT(p.policy_number, 4)) AS masked_policy_number,
        p.start_date,
