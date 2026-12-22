@@ -68,13 +68,4 @@ their structure can vary between medical specialties.
 - Unique constraints prevent duplicate patient numbers,
   doctor numbers and invoice numbers.
 
-## Assumptions
 
-Three assumptions are documented in
-normalization_and_assumptions.txt.
-
-## Important Note
-
-The schema script recreates the assignment tables.
-Do not execute it in a database containing important data
-that you need to preserve.
