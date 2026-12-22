@@ -119,6 +119,7 @@ Example:
 HAVING COUNT(policy_id) > 1
 This selects customers who have more than one active policy after grouping.
 
+
 ## MongoDB Results
 
 ### 1. Claims Per Status
