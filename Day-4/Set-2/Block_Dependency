@@ -46,7 +46,7 @@ A story is Ready when it has clear requirements, acceptance criteria, estimates,
 | Seat selection       | Seat map and payment dependency identified        |
 | Boarding pass        | Boarding pass format and required details defined |
 
-Note: Seat-upgrade payment integration is dependent on the unavailable sandbox. The team must not treat that dependency as Ready until access or a suitable agreed test alternative is available.
+->Seat-upgrade payment integration is dependent on the unavailable sandbox. The team must not treat that dependency as Ready until access or a suitable agreed test alternative is available.
 
 3. Impediment log
 
