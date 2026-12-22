@@ -4,7 +4,7 @@ db.claims_notes.aggregate([
   {
     $group: {
       _id: "$status",
-      claimCount: { $sum: 1 }
+      claimCount: { $sum: 2 }
     }
   },
   { $sort: { claimCount: -1, _id: 1 } },

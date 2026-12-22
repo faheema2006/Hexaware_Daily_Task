@@ -12,7 +12,7 @@ SELECT pr.product_id, pr.product_name,
 FROM products pr
 JOIN policies p ON p.product_id = pr.product_id
 JOIN premiums pm ON pm.policy_id = p.policy_id
-WHERE pm.payment_status = 'Collected'
+WHERE pm.payment_status = 'Collect'
 GROUP BY pr.product_id, pr.product_name
 ORDER BY premium_collected DESC;
 SELECT c.customer_id, c.customer_name,

@@ -1,6 +1,6 @@
 # Set 2 – Insurance Policy Reporting
 
-## Schema 
+## Schema  
 
 The SQL queries use the following tables:
 - customers: customer_id, customer_name, date_of_birth
