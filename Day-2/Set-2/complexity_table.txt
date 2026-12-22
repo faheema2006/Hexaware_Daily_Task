@@ -57,5 +57,4 @@ Reason:
 Two pointers merge the sorted regional claim lists without performing another sorting operation.
 
 CONCLUSION
-
 Binary Search Trees, Hashing, Graphs, Sliding Window and Two Pointers provide efficient solutions for insurance claim processing operations.
