@@ -1,25 +1,20 @@
 CREATE DATABASE RetailInventoryDB;
 GO
-
 USE RetailInventoryDB;
 GO
-
 CREATE TABLE Category (
     CategoryID INT IDENTITY(1,1) CONSTRAINT PK_Category PRIMARY KEY,
     CategoryName NVARCHAR(80) NOT NULL CONSTRAINT UQ_Category_CategoryName UNIQUE
 );
-
 CREATE TABLE Supplier (
     SupplierID INT IDENTITY(1,1) CONSTRAINT PK_Supplier PRIMARY KEY,
     SupplierName NVARCHAR(120) NOT NULL,
     SupplierPhone VARCHAR(20) NOT NULL CONSTRAINT UQ_Supplier_SupplierPhone UNIQUE
 );
-
 CREATE TABLE Warehouse (
     WarehouseID INT IDENTITY(1,1) CONSTRAINT PK_Warehouse PRIMARY KEY,
     WarehouseName NVARCHAR(100) NOT NULL CONSTRAINT UQ_Warehouse_WarehouseName UNIQUE
 );
-
 CREATE TABLE Product (
     ProductID INT IDENTITY(1,1) CONSTRAINT PK_Product PRIMARY KEY,
     SKU VARCHAR(30) NOT NULL CONSTRAINT UQ_Product_SKU UNIQUE,
@@ -31,7 +26,6 @@ CREATE TABLE Product (
     CONSTRAINT FK_Product_Supplier FOREIGN KEY (SupplierID)
         REFERENCES Supplier(SupplierID) ON UPDATE CASCADE ON DELETE NO ACTION
 );
-
 CREATE TABLE Inventory (
     ProductID INT NOT NULL,
     WarehouseID INT NOT NULL,

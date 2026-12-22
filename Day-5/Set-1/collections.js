@@ -1,5 +1,4 @@
 use("retail_inventory");
-
 db.createCollection("reviews", {
   validator: {
     $jsonSchema: {
@@ -39,7 +38,6 @@ db.createCollection("reviews", {
   validationLevel: "strict",
   validationAction: "error"
 });
-
 db.reviews.insertMany([
   { sku: "SKU-001", customerId: "C001", rating: 5, reviewText: "Works smoothly and feels reliable.", createdAt: new Date("2026-01-02"), tags: ["electronics", "useful"] },
   { sku: "SKU-002", customerId: "C002", rating: 4, reviewText: "Bright light for a study desk.", createdAt: new Date("2026-01-03"), tags: ["lighting"] },
@@ -52,12 +50,9 @@ db.reviews.insertMany([
   { sku: "SKU-009", customerId: "C009", rating: 3, reviewText: "Useful set, but quite heavy.", createdAt: new Date("2026-01-10"), tags: ["kitchen"] },
   { sku: "SKU-010", customerId: "C010", rating: 5, reviewText: "Absorbs quickly and smells pleasant.", createdAt: new Date("2026-01-11"), tags: ["beauty"] }
 ]);
-
 db.reviews.find({ sku: "SKU-001" });
-
 db.reviews.updateOne(
   { sku: "SKU-002", customerId: "C002" },
   { $set: { rating: 5, reviewText: "Very bright and useful for studying." } }
 );
-
 db.reviews.deleteOne({ sku: "SKU-010", customerId: "C010" });
