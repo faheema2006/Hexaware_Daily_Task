@@ -10,13 +10,13 @@
 
 Each table stores facts about one entity or relationship. Non-key attributes depend on the key, the whole key, and nothing but the key. Inventory uses the composite key (ProductID, WarehouseID), allowing one SKU to be stocked in multiple warehouses.
 
-## 2. Anomalies in the original spreadsheet
+## 2. Anomalies 
 
 - Insert anomaly: a supplier or warehouse cannot be recorded until a product row exists; supplier details have to be repeated.
 - Update anomaly: changing a supplier phone requires changing every spreadsheet row for that supplier; missed rows create inconsistent phone numbers.
 - Delete anomaly: deleting the last product row for a supplier can also erase the only stored copy of that supplier's details.
 
-## 3. Referential actions
+## 3. Actions
 
 - Product to Category and Supplier: ON UPDATE CASCADE, ON DELETE NO ACTION. A category or supplier cannot be deleted while products reference it.
 - Inventory to Product: ON UPDATE CASCADE, ON DELETE CASCADE. Deleting a product automatically removes its inventory rows.
