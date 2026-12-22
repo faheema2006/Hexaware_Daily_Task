@@ -2,6 +2,7 @@ HEXAWARE TRAINING – ASSIGNMENT REPOSITORY
 
 This repository serves as a collection of my practical assignments and learning activities completed during the Hexaware training program. It documents my progress through different topics, along with the tools and concepts explored during the training.
 
+
 Assignment Overview
 
 - [Day 1 – Problem Solving and Data Structures – I]: Working with Python fundamentals, searching and sorting algorithms, stacks, queues, hashing, greedy algorithms, and dynamic programming through practical problem-solving tasks.
@@ -13,6 +14,9 @@ Assignment Overview
 - [Day 4 – Scrum in Action]: Applying Scrum concepts through sprint planning, execution activities, and practical simulations.
 
 - [Day 5 – Database Design and Operations]: Working with SQL Server 2025 and MongoDB 8.0, including database design, normalisation, table operations, and document management.
+
+- [Day 6 – Database Reporting and Analysis]: Working on SQL queries and MongoDB aggregation pipelines to generate business reports including revenue analysis, customer insights, usage tracking, and reporting.
+
 
 Technologies and Tools
 
