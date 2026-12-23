@@ -19,6 +19,8 @@ This repository serves as a collection of my practical assignments and learning 
 
 - [Day 7 – Advanced Database Reporting and Analysis]: Writing advanced SQL queries using joins, subqueries, IN, NOT IN, ANY and ALL, along with MongoDB aggregation pipelines.
 
+- [Day 8 – Database Transactions and Concurrency Control]: Implementing SQL Server transactions, COMMIT, ROLLBACK and SAVEPOINT, handling concurrent operations using isolation levels, and developing CTE-based reports.
+
 
 **Technologies and Tools**
 
