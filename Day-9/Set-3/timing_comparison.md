@@ -42,7 +42,8 @@ The notification contains:
 - Low-balance message
 - Notification date
 - Read status
-=>The set-based approach is generally expected to complete faster because it avoids processing each subscriber individually.
+
+** The set-based approach is generally expected to complete faster because it avoids processing each subscriber individually. **
 
 
 ## 6. Conclusion
