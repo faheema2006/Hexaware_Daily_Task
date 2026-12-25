@@ -31,6 +31,7 @@ Execution time can be measured using:
 - SYSUTCDATETIME() to capture start and end timestamps.
 - DATEDIFF_BIG() to calculate elapsed time in microseconds.
 - The same subscriber dataset and balance threshold must be used for both methods.
+
 =>The cursor and set-based approaches should be tested separately under similar database conditions.
 
 
