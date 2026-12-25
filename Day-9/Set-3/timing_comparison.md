@@ -34,7 +34,7 @@ Execution time can be measured using:
 =>The cursor and set-based approaches should be tested separately under similar database conditions.
 
 
-## 5. Expected Result
+## 5. Result
 Both approaches should insert notifications for prepaid subscribers whose balance is below 50 currency units.
 The notification contains:
 - Subscriber ID

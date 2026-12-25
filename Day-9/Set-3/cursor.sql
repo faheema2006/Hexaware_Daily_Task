@@ -77,7 +77,7 @@ SELECT
     0
 FROM subscribers
 WHERE subscriber_type = 'Prepaid'
-  AND balance < 50;
+  AND balance <= 50;
 GO
 SELECT
     notification_id,

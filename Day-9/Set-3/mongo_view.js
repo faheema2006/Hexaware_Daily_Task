@@ -3,7 +3,7 @@ db.createView(
     "notification_log",
     [
         {
-            $group: {
+            $group:{
                 _id: "$subscriberId",
                 unreadCount: {
                     $sum: {
@@ -17,14 +17,14 @@ db.createView(
             }
         },
         {
-            $project: {
+            $project:{
                 _id: 0,
                 subscriberId: "$_id",
                 unreadCount: 1
             }
         },
         {
-            $match: {
+            $match:{
                 unreadCount: { $gt: 0 }
             }
         },

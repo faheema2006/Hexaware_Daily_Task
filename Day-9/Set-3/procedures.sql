@@ -13,27 +13,27 @@ BEGIN
         DECLARE @PlanStatus VARCHAR(30);
         DECLARE @SubscriberType VARCHAR(30);
         IF @Amount <= 0
-            THROW 50001, 'Recharge amount must be greater than zero.', 1;
+            THROW 50001, 'Recharge amount must be greater than zero', 1;
         SELECT
             @CurrentBalance = balance,
             @SubscriberType = subscriber_type
         FROM subscribers WITH (UPDLOCK, HOLDLOCK)
         WHERE subscriber_id = @SubscriberID;
         IF @CurrentBalance IS NULL
-            THROW 50002, 'Subscriber does not exist.', 1;
+            THROW 50002, 'Subscriber does not exist', 1;
         IF @SubscriberType <> 'Prepaid'
-            THROW 50003, 'Recharge is allowed only for prepaid subscribers.', 1;
+            THROW 50003, 'Recharge is allowed only for prepaid subscribers', 1;
         SELECT
             @PlanAmount = plan_amount,
             @PlanStatus = plan_status
         FROM plans
         WHERE plan_id = @PlanID;
         IF @PlanAmount IS NULL
-            THROW 50004, 'Invalid recharge plan.', 1;
+            THROW 50004, 'Invalid recharge plan', 1;
         IF @PlanStatus <> 'Active'
-            THROW 50005, 'Selected plan is not active.', 1;
+            THROW 50005, 'Selected plan is not active', 1;
         IF @Amount < @PlanAmount
-            THROW 50006, 'Recharge amount is below the plan amount.', 1;
+            THROW 50006, 'Recharge amount is below the plan amount', 1;
         SET @NewBalance = @CurrentBalance + @Amount;
         UPDATE subscribers
         SET balance = @NewBalance,

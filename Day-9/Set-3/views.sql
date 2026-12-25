@@ -41,7 +41,7 @@ SELECT
     balance,
     plan_id
 FROM subscribers
-WHERE subscriber_type = 'Prepaid'
+WHERE subscriber_type='Prepaid'
 WITH CHECK OPTION;
 GO
 SELECT *
