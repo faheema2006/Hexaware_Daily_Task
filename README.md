@@ -21,6 +21,8 @@ This repository serves as a collection of my practical assignments and learning 
 
 - [Day 8 – Database Transactions and Concurrency Control]: Implementing SQL Server transactions, COMMIT, ROLLBACK and SAVEPOINT, handling concurrent operations using isolation levels, and developing CTE-based reports.
 
+- [Day 9 – Database Programmability and Business Rules]: Implementing SQL Server views, stored procedures, scalar and table-valued functions, and cursors to automate business operations.
+
 
 **Technologies and Tools**
 
